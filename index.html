@@ -790,15 +790,16 @@
         <a class="nav-active" href="https://pastlight.dev/ai-check.html" data-en>Free AI Citation Check</a>
         <a class="nav-active" href="https://pastlight.dev/ai-check.html" data-zh>免费 AI 引用体检</a>
         <span class="nav-notch" aria-hidden="true"></span>
-        <a href="https://pastlight.dev/ai-citation.html" data-en>48h AI Sprint</a>
-        <a href="https://pastlight.dev/ai-citation.html" data-zh>48h 引用急救</a>
+        <a href="https://pastlight.dev/rls-check.html" data-en>Free RLS Check</a>
+        <a href="https://pastlight.dev/rls-check.html" data-zh>免费 RLS 自查</a>
         <span class="nav-notch" aria-hidden="true"></span>
         <a href="https://pastlight.dev/pdf-check.html" data-en>Free PDF Checker</a>
         <a href="https://pastlight.dev/pdf-check.html" data-zh>免费 PDF 体检</a>
         <span class="nav-notch" aria-hidden="true"></span>
-        <a href="https://pastlight.dev/ada-audit.html">Shopify ADA</a>
+        <a href="https://pastlight.dev/ai-citation.html" data-en>48h AI Sprint</a>
+        <a href="https://pastlight.dev/ai-citation.html" data-zh>48h 引用急救</a>
         <span class="nav-notch" aria-hidden="true"></span>
-        <a href="https://pastlight.dev/ai-rescue.html">AI Rescue</a>
+        <a href="https://pastlight.dev/ada-audit.html">Shopify ADA</a>
         <span class="nav-notch" aria-hidden="true"></span>
         <div class="lang-switch" role="group" aria-label="Language switch">
           <button type="button" class="lang-btn" id="btnEn" data-set-lang="en">EN</button>
@@ -1083,15 +1084,17 @@
       <span class="footer-links">
         <a href="https://pastlight.dev/">Home</a>
         <span class="nav-notch" aria-hidden="true"></span>
-        <a href="https://pastlight.dev/ai-citation.html">48h AI Sprint</a>
+        <a href="https://pastlight.dev/rls-check.html">Free RLS Checker</a>
         <span class="nav-notch" aria-hidden="true"></span>
         <a href="https://pastlight.dev/pdf-check.html">Free PDF Checker</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="https://pastlight.dev/ai-citation.html">48h AI Sprint</a>
         <span class="nav-notch" aria-hidden="true"></span>
         <a href="https://pastlight.dev/ada-audit.html">Shopify ADA</a>
         <span class="nav-notch" aria-hidden="true"></span>
         <a href="https://pastlight.dev/privacy.html">Privacy</a>
         <span class="nav-notch" aria-hidden="true"></span>
-        <a href="mailto:he2619522@gmail.com">he2619522@gmail.com</a>
+        <a href="mailto:hello@pastlight.dev">hello@pastlight.dev</a>
       </span>
     </footer>
   </div>
@@ -1312,7 +1315,7 @@
         var wildHit = false;
         for (var a = 0; a < grp.agents.length; a++) {
           var ag = grp.agents[a];
-          if (ag === botLc || (ag !== "*" && botLc.indexOf(ag) === 0)) exactHit = true;
+          if (ag === botLc) exactHit = true;
           if (ag === "*") wildHit = true;
         }
         if (exactHit) matchedRules = matchedRules.concat(grp.rules);
@@ -1555,6 +1558,12 @@
         }
         return res;
       }
+      if (data === null || typeof data !== "object") {
+        res.emptyArrayBug = true;
+        res.detailEn = "Shopify /api/mcp returned a primitive or null JSON value instead of structured policy objects.";
+        res.detailZh = "Shopify /api/mcp 返回了空值或非对象 JSON，智能体无法读取门店政策。";
+        return res;
+      }
       var content = data && data.result && Array.isArray(data.result.content) ? data.result.content : null;
       if (content) {
         if (content.length === 0) {
@@ -1566,7 +1575,7 @@
             var item = content[i];
             if (item && typeof item.text === "string") {
               var inner = item.text.trim();
-              if (inner === "[]" || inner === "{}") {
+              if (!inner || inner === "[]" || inner === "{}") {
                 emptyArraySeen = true;
               } else {
                 try {
@@ -1577,8 +1586,10 @@
                   } else if (innerObj && Array.isArray(innerObj.policies)) {
                     if (innerObj.policies.length === 0) emptyArraySeen = true;
                     else nonEmptyHits += innerObj.policies.length;
-                  } else if (innerObj && Object.keys(innerObj).length > 0) {
+                  } else if (innerObj && typeof innerObj === "object" && Object.keys(innerObj).length > 0) {
                     nonEmptyHits += 1;
+                  } else {
+                    emptyArraySeen = true;
                   }
                 } catch (err) {
                   if (inner.length > 20) nonEmptyHits += 1;
@@ -1586,7 +1597,7 @@
               }
             }
           }
-          if (nonEmptyHits === 0 && emptyArraySeen) {
+          if (nonEmptyHits === 0) {
             res.emptyArrayBug = true;
           } else {
             res.policyItemsCount = nonEmptyHits;
@@ -1598,7 +1609,12 @@
       } else if (data && data.error) {
         res.emptyArrayBug = true;
       } else {
-        res.policyItemsCount = Object.keys(data || {}).length;
+        var topKeys = Object.keys(data);
+        if (topKeys.length === 0) {
+          res.emptyArrayBug = true;
+        } else {
+          res.policyItemsCount = topKeys.length;
+        }
       }
 
       if (res.emptyArrayBug) {
@@ -1726,6 +1742,8 @@
     var hRaw = htmlInput.value;
     var mRaw = mcpInput.value;
     if (!rRaw.trim() && !hRaw.trim() && !mRaw.trim()) {
+      lastAudit = null;
+      resultsSection.hidden = true;
       scanError.textContent = getLang() === "zh"
         ? "请先在任意标签页粘贴 robots.txt / HTML / MCP 内容，或点击上方“一键试跑”样例。"
         : "Paste robots.txt, HTML/JSON-LD, or /api/mcp JSON first — or click a 1-click sample above.";
@@ -2179,7 +2197,7 @@
     statusMsg.textContent = zh ? "正在提交授权申请至 Past Light 边缘节点..." : "Submitting authorized request to Past Light Edge...";
     var subject = (zh ? "[AI引用体检转化] " : "[AI-CHECK-TOOL] ") + uVal;
     var bodyText = "URL: " + uVal + "\nContact: " + cVal + "\nTier: " + tierSelect.value + "\nSource: ai-check-tool\n\n" + notesField.value.trim();
-    var mailHref = "mailto:he2619522@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(bodyText);
+    var mailHref = "mailto:hello@pastlight.dev?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(bodyText);
 
     fetch("https://api.pastlight.dev/v1/intake", {
       method: "POST",
@@ -2207,7 +2225,7 @@
         }
       })
       .catch(function () {
-        statusMsg.textContent = zh ? "网络波动，正在唤起邮件客户端发送至 he2619522@gmail.com。" : "Network fallback — opening email client for he2619522@gmail.com.";
+        statusMsg.textContent = zh ? "网络波动，正在唤起邮件客户端发送至 hello@pastlight.dev。" : "Network fallback — opening email client for hello@pastlight.dev.";
         window.location.href = mailHref;
       })
       .finally(function () {
