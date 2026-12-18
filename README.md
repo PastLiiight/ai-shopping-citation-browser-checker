@@ -45,6 +45,7 @@ Open `http://localhost:8080` (or open `index.html` directly). Click **Load Faili
 
 - **48-Hour AI Citation & Agentic Shopping Engineering Sprint:** https://pastlight.dev/ai-citation.html — unblock AI crawlers, eliminate zero-JS SPA content loss, ship `/llms.txt`, unify commerce JSON-LD, and verify live `/api/mcp` policy responses.
 - **Shopify Native Liquid ADA + AI Catalog Schema Cleanup:** https://pastlight.dev/ada-audit.html — native Shopify WCAG 2.1 AA code fixes (zero overlay widgets) bundled with Product/Offer JSON-LD & catalog hygiene.
+- **Enterprise Self-Hosted Streamable-HTTP Docker MCP & Offline IDE Gates:** Need a private multi-team MCP server with OAuth & audit logging (`$490` MCP Security Audit / `$1,800–$3,500` self-hosted Docker build, zero production data access) or team offline licensing? See https://pastlight.dev/ai-rescue.html · https://pastlight.dev/ and our 8-plugin zero-port local MCP suite at https://github.com/PastLiiight/local-precommit-mcp-gates.
 - **Companion Free Zero-Upload Browser Checkers:**
   - Supabase RLS & AI-App Security Checker: https://pastlight.dev/rls-check.html ([GitHub MIT Repo](https://github.com/PastLiiight/supabase-rls-browser-checker))
   - ADA Title II & PDF/UA Accessibility Checker: https://pastlight.dev/pdf-check.html
