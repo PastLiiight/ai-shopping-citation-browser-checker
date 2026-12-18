@@ -1,0 +1,2223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Free AI Search &amp; AI Shopping Citation Readiness Checker (Zero-Upload, Browser Local) — Past Light</title>
+<meta name="description" content="Free instant 100% browser-local AI Search &amp; AI Shopping Citation Readiness Checker. Audit robots.txt for GPTBot/OAI-SearchBot/PerplexityBot/ClaudeBot, zero-JS HTML visibility, Product/Offer/OfferShippingDetails/MerchantReturnPolicy/FAQPage/Organization JSON-LD, and Shopify /api/mcp empty-array policy bugs with zero upload." />
+<link rel="canonical" href="https://pastlight.dev/ai-check.html" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141414'/%3E%3Crect x='7' y='8' width='3' height='16' rx='1' fill='%23F0415E'/%3E%3Crect x='13' y='15' width='12' height='2' fill='%237CB0EE'/%3E%3C/svg%3E" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Past Light" />
+<meta property="og:title" content="Free AI Search &amp; AI Shopping Citation Readiness Checker — Zero-Upload Local Tool" />
+<meta property="og:description" content="Check robots.txt AI crawler blocks, zero-JS SPA walls, Schema.org commerce JSON-LD, and Shopify /api/mcp empty policy bugs in 100ms inside your browser. Generates a copyable JSON-LD patch." />
+<meta property="og:url" content="https://pastlight.dev/ai-check.html" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Free AI Search &amp; AI Shopping Citation Readiness Checker — Past Light" />
+<meta name="twitter:description" content="Deterministic browser-local audit of robots.txt AI bots, no-JS readability, Product/Offer/Shipping/Return/FAQPage JSON-LD, and Shopify /api/mcp policy bugs." />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Past Light Zero-Upload AI Search & AI Shopping Citation Readiness Checker",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Web Browser",
+  "url": "https://pastlight.dev/ai-check.html",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "100% client-side AI Search and AI Shopping readiness checker for Shopify storefronts and B2B SaaS sites. Inspects robots.txt AI bots, no-JS HTML visibility, Schema.org Product/Offer/Shipping/Return/FAQPage/Organization JSON-LD, and Shopify /api/mcp empty array policy bugs."
+}
+</script>
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem("pl_theme");
+    if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+    var q = new URLSearchParams(window.location.search).get("lang");
+    var l = (q === "zh" || q === "en") ? q : localStorage.getItem("pl_lang");
+    if (l === "zh" || l === "en") {
+      document.documentElement.setAttribute("data-lang", l);
+      document.documentElement.setAttribute("lang", l === "zh" ? "zh-CN" : "en");
+    } else {
+      document.documentElement.setAttribute("data-lang", "en");
+    }
+  } catch (e) {
+    document.documentElement.setAttribute("data-lang", "en");
+  }
+})();
+</script>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #F3F1ED;
+    --surface: #FFFFFF;
+    --trough: #ECE9E2;
+    --ink: #141414;
+    --muted: #4E4E4E;
+    --subtle: #686868;
+    --ink-line: rgba(20, 20, 20, 0.22);
+    --hairline: rgba(20, 20, 20, 0.09);
+    --blue-axis: rgba(18, 60, 112, 0.44);
+    --blue-tick: rgba(18, 60, 112, 0.86);
+    --blue-notch: rgba(18, 60, 112, 0.46);
+    --accent: #C72043;
+    --ok: #0F766E;
+    --warn: #B45309;
+    --shadow-lift: 0 10px 26px -12px rgba(17, 15, 12, 0.09), 0 1px 3px rgba(17, 15, 12, 0.05);
+    --mono: "Cascadia Mono", "Consolas", "SFMono-Regular", monospace;
+    --sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #141414;
+      --surface: #1E1E1E;
+      --trough: #191919;
+      --ink: #EEEEEE;
+      --muted: #B4B4B4;
+      --subtle: #8C8C8C;
+      --ink-line: rgba(238, 238, 238, 0.24);
+      --hairline: rgba(238, 238, 238, 0.09);
+      --blue-axis: rgba(124, 176, 238, 0.36);
+      --blue-tick: rgba(124, 176, 238, 0.82);
+      --blue-notch: rgba(124, 176, 238, 0.44);
+      --accent: #F0415E;
+      --ok: #34D399;
+      --warn: #FBBF24;
+      --shadow-lift: 0 12px 28px -10px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #141414;
+    --surface: #1E1E1E;
+    --trough: #191919;
+    --ink: #EEEEEE;
+    --muted: #B4B4B4;
+    --subtle: #8C8C8C;
+    --ink-line: rgba(238, 238, 238, 0.24);
+    --hairline: rgba(238, 238, 238, 0.09);
+    --blue-axis: rgba(124, 176, 238, 0.36);
+    --blue-tick: rgba(124, 176, 238, 0.82);
+    --blue-notch: rgba(124, 176, 238, 0.44);
+    --accent: #F0415E;
+    --ok: #34D399;
+    --warn: #FBBF24;
+    --shadow-lift: 0 12px 28px -10px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+  :root[data-lang="en"] [data-zh] { display: none !important; }
+  :root[data-lang="zh"] [data-en] { display: none !important; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--ink-line); border-radius: 3px; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 180ms var(--ease), color 180ms var(--ease);
+  }
+  .skip-link {
+    position: absolute;
+    left: 16px;
+    top: -96px;
+    z-index: 999;
+    background: var(--ink);
+    color: var(--surface);
+    padding: 8px 14px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    border-radius: 4px;
+    border: 2px solid var(--accent);
+  }
+  .skip-link:focus,
+  .skip-link:focus-visible {
+    top: 12px;
+    color: var(--surface);
+    border-bottom: 2px solid var(--accent);
+  }
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2.5px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 40px 24px 72px; }
+  header {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 18px;
+    margin-bottom: 32px;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.02em;
+    user-select: none;
+    border-bottom: none;
+  }
+  .brand:hover { color: var(--ink); border-bottom: none; }
+  .brand::before {
+    content: "";
+    width: 3px;
+    height: 14px;
+    background: var(--accent);
+    border-radius: 1px;
+  }
+  nav { display: flex; align-items: center; gap: 12px; font-size: 13px; user-select: none; flex-wrap: wrap; }
+  .nav-notch {
+    width: 1px;
+    height: 10px;
+    background: var(--blue-notch);
+    transform: skewX(-16deg);
+    pointer-events: none;
+  }
+  a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--ink-line);
+    transition: color 120ms var(--ease), border-color 120ms var(--ease);
+  }
+  a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  a.nav-active { border-bottom: 2px solid var(--accent); font-weight: 600; }
+  .lang-switch {
+    display: inline-flex;
+    background: var(--trough);
+    border-radius: 4px;
+    padding: 2px;
+    gap: 2px;
+    user-select: none;
+  }
+  .lang-btn {
+    appearance: none;
+    background: transparent;
+    color: var(--muted);
+    border: 0;
+    border-bottom: 2px solid transparent;
+    padding: 2px 8px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    cursor: pointer;
+    transition: color 120ms var(--ease), border-color 120ms var(--ease), background-color 120ms var(--ease);
+  }
+  .lang-btn.active {
+    background: var(--surface);
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+    border-radius: 3px 3px 0 0;
+    font-weight: 600;
+  }
+  .theme-btn {
+    appearance: none;
+    background: var(--trough);
+    color: var(--ink);
+    border: 0;
+    border-bottom: 1px solid var(--ink-line);
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    cursor: pointer;
+    user-select: none;
+    transition: color 120ms var(--ease), border-color 120ms var(--ease);
+  }
+  .theme-btn:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .caliper-horizon {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--blue-axis);
+    pointer-events: none;
+  }
+  .caliper-horizon::before,
+  .caliper-horizon::after {
+    content: "";
+    position: absolute;
+    top: -2px;
+    width: 1px;
+    height: 5px;
+    background: var(--blue-tick);
+  }
+  .caliper-horizon::before { left: 0; }
+  .caliper-horizon::after { right: 0; }
+  .caliper-origin {
+    position: absolute;
+    left: 0;
+    top: -0.5px;
+    width: 22px;
+    height: 2px;
+    background: var(--blue-tick);
+  }
+  .kicker {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    user-select: none;
+  }
+  h1 { font-size: 30px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; margin-bottom: 12px; max-width: 880px; }
+  .lead { color: var(--muted); font-size: 15px; max-width: 800px; margin-bottom: 20px; }
+  .privacy-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: var(--surface);
+    border-left: 2.5px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    box-shadow: var(--shadow-lift);
+    padding: 13px 18px;
+    margin-bottom: 22px;
+    font-size: 13.5px;
+  }
+  .privacy-strip strong { color: var(--ink); }
+  .privacy-strip span { color: var(--muted); }
+  .privacy-pill {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink);
+    background: var(--trough);
+    padding: 4px 10px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .sheet {
+    position: relative;
+    background: var(--surface);
+    border-radius: 8px;
+    box-shadow: var(--shadow-lift);
+    padding: 24px 26px 26px;
+    margin-bottom: 22px;
+  }
+  .sheet-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  h2 { font-size: 19px; font-weight: 600; letter-spacing: -0.01em; }
+  h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; color: var(--ink); }
+  .meta { font-family: var(--mono); font-size: 12px; color: var(--muted); user-select: none; }
+  .pl-step-divider {
+    display: flex;
+    align-items: flex-end;
+    height: 8px;
+    margin: 0 0 18px;
+    user-select: none;
+    pointer-events: none;
+  }
+  .pl-step-cap { flex: 0 0 58px; display: block; }
+  .pl-step-cap path { stroke: var(--blue-tick); }
+  .pl-step-line {
+    flex: 1 1 auto;
+    height: 1px;
+    background: linear-gradient(90deg, var(--blue-tick) 0%, var(--blue-axis) 58%, transparent 100%);
+  }
+  .pl-step-end { flex: 0 0 1px; height: 4px; background: var(--blue-notch); }
+  .sample-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .sample-btns {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .tab-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+    user-select: none;
+  }
+  .tab-btn {
+    appearance: none;
+    background: var(--trough);
+    color: var(--muted);
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 4px 4px 0 0;
+    padding: 7px 13px;
+    font-family: var(--mono);
+    font-size: 12px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: color 105ms var(--ease), border-color 105ms var(--ease), background-color 105ms var(--ease);
+  }
+  .tab-btn:hover { color: var(--ink); }
+  .tab-btn.active {
+    background: var(--bg);
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+    font-weight: 600;
+  }
+  .tab-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ink-line);
+    display: inline-block;
+  }
+  .tab-btn.has-data .tab-dot { background: var(--ok); }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .input-hint {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .code-input {
+    width: 100%;
+    min-height: 170px;
+    background: var(--trough);
+    color: var(--ink);
+    border: 0;
+    border-bottom: 1.5px solid var(--ink-line);
+    border-radius: 4px 4px 0 0;
+    padding: 12px 14px;
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.52;
+    resize: vertical;
+    transition: border-color 120ms var(--ease);
+  }
+  .code-input:focus { border-bottom-color: var(--accent); }
+  .scan-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    appearance: none;
+    background: var(--ink);
+    color: var(--surface);
+    border: 0;
+    border-left: 3px solid var(--accent);
+    border-radius: 0 5px 5px 0;
+    padding: 10px 18px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    transition: opacity 120ms var(--ease);
+  }
+  .btn-primary:hover { opacity: 0.9; color: var(--surface); border-bottom: none; }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    appearance: none;
+    background: var(--trough);
+    color: var(--ink);
+    border: 0;
+    border-left: 2px solid var(--ink-line);
+    border-radius: 0 5px 5px 0;
+    padding: 9px 14px;
+    font-family: var(--mono);
+    font-size: 12px;
+    cursor: pointer;
+    user-select: none;
+    transition: color 120ms var(--ease), border-color 120ms var(--ease);
+  }
+  .btn-secondary:hover { color: var(--accent); border-left-color: var(--accent); border-bottom: none; }
+  .scan-error {
+    margin-top: 10px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    min-height: 18px;
+  }
+  .results-area[hidden] { display: none; }
+  .score-hero {
+    display: grid;
+    grid-template-columns: 168px 1fr;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 680px) {
+    .score-hero { grid-template-columns: 1fr; }
+  }
+  .ring-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--trough);
+    border-radius: 8px;
+    padding: 14px;
+  }
+  .ring-svg { width: 124px; height: 124px; display: block; }
+  .ring-track { fill: none; stroke: var(--hairline); stroke-width: 9; }
+  .ring-arc {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 9;
+    stroke-linecap: butt;
+    transform: rotate(-90deg);
+    transform-origin: 62px 62px;
+    transition: stroke-dashoffset 260ms var(--ease), stroke 180ms var(--ease);
+  }
+  .ring-score {
+    font-family: var(--mono);
+    font-size: 27px;
+    font-weight: 700;
+    fill: var(--ink);
+  }
+  .ring-sub {
+    font-family: var(--mono);
+    font-size: 10px;
+    fill: var(--muted);
+  }
+  .ring-grade {
+    margin-top: 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 580px) {
+    .pillars-grid { grid-template-columns: 1fr; }
+  }
+  .pillar-card {
+    background: var(--trough);
+    border-radius: 6px;
+    padding: 13px 15px;
+  }
+  .pillar-card.focal {
+    background: var(--bg);
+    border-left: 2.5px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+  }
+  .pillar-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 5px;
+  }
+  .pillar-name {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .pillar-score {
+    font-family: var(--mono);
+    font-size: 15px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .pillar-bar {
+    height: 3px;
+    background: var(--hairline);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 6px;
+  }
+  .pillar-bar-fill {
+    height: 100%;
+    background: var(--blue-tick);
+    transition: width 220ms var(--ease);
+  }
+  .pillar-card.focal .pillar-bar-fill { background: var(--accent); }
+  .pillar-desc {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .c-pass { color: var(--ok); }
+  .c-warn { color: var(--warn); }
+  .c-fail { color: var(--accent); }
+  .table-wrap { overflow-x: auto; margin-bottom: 18px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  th {
+    text-align: left;
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--blue-axis);
+    white-space: nowrap;
+  }
+  td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--hairline);
+    color: var(--muted);
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+  .chk-title { font-weight: 600; color: var(--ink); display: block; }
+  .chk-pillar { font-family: var(--mono); font-size: 10.5px; color: var(--subtle); }
+  .pill {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .pill-fail { color: var(--accent); background: rgba(199, 32, 67, 0.12); border: 1px solid var(--accent); }
+  .pill-warn { color: var(--warn); background: rgba(180, 83, 9, 0.12); border: 1px solid var(--warn); }
+  .pill-pass { color: var(--ok); background: rgba(15, 118, 110, 0.12); border: 1px solid var(--ok); }
+  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .patch-box {
+    background: var(--trough);
+    border-left: 2.5px solid var(--blue-tick);
+    border-radius: 0 6px 6px 0;
+    padding: 15px 17px;
+    margin-bottom: 14px;
+  }
+  .patch-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .patch-pre {
+    background: var(--bg);
+    color: var(--ink);
+    border-radius: 4px;
+    padding: 12px 14px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    line-height: 1.5;
+    overflow-x: auto;
+    max-height: 300px;
+    user-select: text;
+    white-space: pre;
+  }
+  .telemetry-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--hairline);
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .boundary-band {
+    background: var(--trough);
+    border-left: 2.5px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    font-size: 13.5px;
+  }
+  .boundary-band strong { display: block; color: var(--ink); margin-bottom: 3px; }
+  .boundary-band p { color: var(--muted); margin: 0; }
+  .cta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .cta-tier {
+    background: var(--trough);
+    border-radius: 6px;
+    padding: 15px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .cta-tier.featured {
+    background: var(--bg);
+    border-left: 2.5px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+  }
+  .cta-tier-name { font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; color: var(--muted); }
+  .cta-tier-price { font-size: 21px; font-weight: 700; color: var(--ink); margin: 2px 0 4px; }
+  .cta-tier-desc { font-size: 13px; color: var(--muted); }
+  .tier-pick {
+    appearance: none;
+    background: none;
+    border: 0;
+    border-bottom: 1px solid var(--ink-line);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 0;
+    width: fit-content;
+    cursor: pointer;
+  }
+  .tier-pick:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field.full { grid-column: 1 / -1; }
+  label { font-family: var(--mono); font-size: 12px; color: var(--ink); user-select: none; }
+  input[type="text"],
+  select,
+  textarea {
+    width: 100%;
+    background: var(--trough);
+    color: var(--ink);
+    border: 0;
+    border-bottom: 1.5px solid var(--ink-line);
+    border-radius: 4px 4px 0 0;
+    padding: 10px 12px;
+    font-family: var(--sans);
+    font-size: 14px;
+    transition: border-color 120ms var(--ease);
+  }
+  input:focus,
+  select:focus,
+  textarea:focus { border-bottom-color: var(--accent); }
+  textarea.notes-input { resize: vertical; min-height: 84px; font-family: var(--mono); font-size: 12px; }
+  .auth-box {
+    background: var(--trough);
+    border-left: 2.5px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 12px 15px;
+    margin: 12px 0 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .check-item {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 13.5px;
+    color: var(--ink);
+    cursor: pointer;
+    user-select: none;
+  }
+  .check-item input { accent-color: var(--accent); width: 15px; height: 15px; margin-top: 3px; cursor: pointer; flex: 0 0 15px; }
+  .legal-reminder {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--muted);
+    padding-top: 8px;
+    border-top: 1px solid var(--hairline);
+  }
+  .form-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .status-msg { font-family: var(--mono); font-size: 12px; color: var(--accent); min-height: 18px; margin-bottom: 10px; }
+  footer {
+    position: relative;
+    margin-top: 36px;
+    padding-top: 20px;
+    font-size: 12.5px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer .caliper-horizon { top: 0; bottom: auto; }
+  .footer-links { display: inline-flex; align-items: center; gap: 11px; flex-wrap: wrap; user-select: none; }
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-en>Skip to main content</a>
+  <a class="skip-link" href="#main-content" data-zh>跳转到主内容</a>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="https://pastlight.dev/">Past Light</a>
+      <nav aria-label="Primary navigation">
+        <a class="nav-active" href="https://pastlight.dev/ai-check.html" data-en>Free AI Citation Check</a>
+        <a class="nav-active" href="https://pastlight.dev/ai-check.html" data-zh>免费 AI 引用体检</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="https://pastlight.dev/ai-citation.html" data-en>48h AI Sprint</a>
+        <a href="https://pastlight.dev/ai-citation.html" data-zh>48h 引用急救</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="https://pastlight.dev/pdf-check.html" data-en>Free PDF Checker</a>
+        <a href="https://pastlight.dev/pdf-check.html" data-zh>免费 PDF 体检</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="https://pastlight.dev/ada-audit.html">Shopify ADA</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="https://pastlight.dev/ai-rescue.html">AI Rescue</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn" id="btnEn" data-set-lang="en">EN</button>
+          <button type="button" class="lang-btn" id="btnZh" data-set-lang="zh">中文</button>
+        </div>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle color theme">Theme</button>
+      </nav>
+      <div class="caliper-horizon" aria-hidden="true"><span class="caliper-origin"></span></div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <div class="kicker" data-en>Free Zero-Upload Tool · ChatGPT Shopping, Perplexity &amp; Claude Citation Engineering</div>
+      <div class="kicker" data-zh>免费零上传工具 · ChatGPT 购物、Perplexity 与 Claude 底层引用可读性自检</div>
+
+      <h1 data-en>AI Search &amp; AI Shopping Citation Readiness Checker — 100% inside your browser.</h1>
+      <h1 data-zh>免费 AI 搜索与智能体购物引用体检 —— 100% 浏览器本地运行，零数据上传。</h1>
+
+      <p class="lead" data-en>Paste your robots.txt, product/landing page HTML (or JSON-LD), and optional Shopify /api/mcp JSON to get an instant deterministic 0–100 citation readiness score across 4 engineering pillars — plus a tailored, copy-paste JSON-LD patch snippet for every missing commerce or trust schema.</p>
+      <p class="lead" data-zh>粘贴您的 robots.txt、商品/着陆页原始 HTML（或 JSON-LD）以及可选 Shopify /api/mcp 返回结果，毫秒级本地输出 0–100 四维工程就绪分，精准揪出误封 AI 爬虫、零脚本空白 SPA、缺失商贸政策 Schema 与 /api/mcp 空数组缺陷，并自动生成可直接粘贴的 JSON-LD 补丁。</p>
+
+      <div class="privacy-strip">
+        <div>
+          <strong data-en>Zero-Upload Browser Guarantee:</strong>
+          <strong data-zh>零上传本地解析承诺：</strong>
+          <span data-en>All robots.txt, inert HTML DOM, JSON-LD, and MCP payload checks execute strictly in browser RAM. Zero external API calls during scanning.</span>
+          <span data-zh>全部爬虫规则、静态 HTML、JSON-LD 与 MCP 接口解析均在浏览器本地内存完成，体检过程零外部请求、零数据外传。</span>
+        </div>
+        <div class="privacy-pill" data-en>SCAN NETWORK CALLS: 0</div>
+        <div class="privacy-pill" data-zh>体检网络外传：0 次</div>
+      </div>
+
+      <section class="sheet" id="checker-inputs">
+        <div class="sheet-head">
+          <h2 data-en>1. Paste Site Artifacts — or Load a 1-Click Sample Storefront</h2>
+          <h2 data-zh>1. 粘贴站点源码片段 —— 或一键加载真实对比样例</h2>
+          <span class="meta" data-en>Deterministic RFC 9309 + Schema.org + MCP checks · Instant local parse</span>
+          <span class="meta" data-zh>确定性 RFC 9309 + Schema.org + MCP 校验 · 本地毫秒级出分</span>
+        </div>
+        <div class="pl-step-divider" aria-hidden="true">
+          <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+          <span class="pl-step-line"></span>
+          <span class="pl-step-end"></span>
+        </div>
+
+        <div class="sample-bar">
+          <div class="sample-btns">
+            <button type="button" class="btn-secondary" id="sampleFailBtn">
+              <span data-en>Load Failing Storefront Sample</span>
+              <span data-zh>一键试跑：缺陷独立站样例（&lt;35 分）</span>
+            </button>
+            <button type="button" class="btn-secondary" id="samplePassBtn">
+              <span data-en>Load AI-Ready Storefront Sample</span>
+              <span data-zh>一键试跑：AI 友好标杆样例（&gt;90 分）</span>
+            </button>
+            <button type="button" class="btn-secondary" id="clearAllBtn">
+              <span data-en>Clear Inputs</span>
+              <span data-zh>清空输入</span>
+            </button>
+          </div>
+          <span class="meta" data-en>Tip: Use View-Source (Ctrl+U), not Inspect DOM</span>
+          <span class="meta" data-zh>提示：请用“查看网页源代码 (Ctrl+U)”粘贴原始无 JS 源码</span>
+        </div>
+
+        <div class="tab-bar" role="tablist" aria-label="Inspection input tabs">
+          <button type="button" class="tab-btn active" id="tabBtnRobots" role="tab" aria-selected="true" aria-controls="panelRobots" data-tab="robots">
+            <span class="tab-dot" aria-hidden="true"></span>
+            <span>robots.txt</span>
+          </button>
+          <button type="button" class="tab-btn" id="tabBtnHtml" role="tab" aria-selected="false" aria-controls="panelHtml" data-tab="html">
+            <span class="tab-dot" aria-hidden="true"></span>
+            <span data-en>Product / Landing HTML or JSON-LD</span>
+            <span data-zh>商品/着陆页 HTML 或 JSON-LD</span>
+          </button>
+          <button type="button" class="tab-btn" id="tabBtnMcp" role="tab" aria-selected="false" aria-controls="panelMcp" data-tab="mcp">
+            <span class="tab-dot" aria-hidden="true"></span>
+            <span data-en>Shopify /api/mcp JSON (Optional)</span>
+            <span data-zh>Shopify /api/mcp 返回（可选）</span>
+          </button>
+        </div>
+
+        <div class="tab-panel active" id="panelRobots" role="tabpanel" aria-labelledby="tabBtnRobots">
+          <div class="input-hint" data-en>Paste contents of https://yourdomain.com/robots.txt — checks GPTBot, OAI-SearchBot, PerplexityBot, ClaudeBot, Google-Extended, and Sitemap directives.</div>
+          <div class="input-hint" data-zh>粘贴 https://yourdomain.com/robots.txt 全文 —— 检测 GPTBot、OAI-SearchBot、PerplexityBot、ClaudeBot、Google-Extended 放行状态与 Sitemap 声明。</div>
+          <textarea class="code-input" id="robotsInput" spellcheck="false" placeholder="User-agent: *&#10;Allow: /&#10;Sitemap: https://yourstore.com/sitemap.xml"></textarea>
+        </div>
+
+        <div class="tab-panel" id="panelHtml" role="tabpanel" aria-labelledby="tabBtnHtml">
+          <div class="input-hint" data-en>Paste raw page HTML (Ctrl+U) or standalone JSON-LD — checks no-JS text visibility, canonical, Product/Offer/price/availability, OfferShippingDetails, MerchantReturnPolicy, FAQPage, Organization &amp; sameAs.</div>
+          <div class="input-hint" data-zh>粘贴页面原始 HTML 或独立 JSON-LD —— 检测无脚本静态正文可读性、canonical 规范链、Product/Offer/运费/退换货政策、FAQPage 及 Organization/sameAs 实体。</div>
+          <textarea class="code-input" id="htmlInput" spellcheck="false" placeholder="<!DOCTYPE html>&#10;<html>... <script type=&quot;application/ld+json&quot;>{ &quot;@context&quot;: &quot;https://schema.org&quot;, ... }</script></html>"></textarea>
+        </div>
+
+        <div class="tab-panel" id="panelMcp" role="tabpanel" aria-labelledby="tabBtnMcp">
+          <div class="input-hint" data-en>Optional: Paste JSON returned by Shopify POST /api/mcp (e.g. get_store_policies) — detects the silent empty array [] policy bug that hides return &amp; shipping terms from AI shopping agents.</div>
+          <div class="input-hint" data-zh>可选：粘贴 Shopify POST /api/mcp 返回的 JSON —— 精准识别导致 AI 导购读不到运费/退货条款的空数组 [] 政策漏洞。</div>
+          <textarea class="code-input" id="mcpInput" spellcheck="false" placeholder="{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;result&quot;: { &quot;content&quot;: [{ &quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;[]&quot; }] } }"></textarea>
+        </div>
+
+        <div class="scan-actions">
+          <button type="button" class="btn-primary" id="runAuditBtn">
+            <span data-en>Run Local AI Citation Check →</span>
+            <span data-zh>立即执行本地 AI 引用体检 →</span>
+          </button>
+          <span class="meta" data-en>Need us to inspect live URLs + ship fixes in 48h? See /ai-citation.html below.</span>
+          <span class="meta" data-zh>需对线上站点做真实无头复测与 48 小时代码包干？见下方 /ai-citation.html。</span>
+        </div>
+        <div class="scan-error" id="scanError" role="alert" aria-live="assertive"></div>
+      </section>
+
+      <section class="sheet results-area" id="resultsSection" hidden aria-live="polite">
+        <div class="sheet-head">
+          <h2 id="resTitle" data-en>AI Citation Readiness Diagnostic</h2>
+          <h2 id="resTitleZh" data-zh>AI 搜索与购物引用工程诊断结果</h2>
+          <span class="meta" id="resMeta"></span>
+        </div>
+        <div class="pl-step-divider" aria-hidden="true">
+          <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+          <span class="pl-step-line"></span>
+          <span class="pl-step-end"></span>
+        </div>
+
+        <div class="score-hero">
+          <div class="ring-box">
+            <svg class="ring-svg" viewBox="0 0 124 124" aria-hidden="true">
+              <circle class="ring-track" cx="62" cy="62" r="52"></circle>
+              <circle class="ring-arc" id="scoreRingArc" cx="62" cy="62" r="52" stroke-dasharray="326.73" stroke-dashoffset="326.73"></circle>
+              <text class="ring-score" id="scoreRingText" x="62" y="62" text-anchor="middle" dominant-baseline="central">--</text>
+              <text class="ring-sub" x="62" y="84" text-anchor="middle">/ 100</text>
+            </svg>
+            <div class="ring-grade" id="scoreGradeLabel">--</div>
+          </div>
+
+          <div class="pillars-grid" id="pillarsGrid"></div>
+        </div>
+
+        <div class="table-wrap" role="region" aria-label="AI citation check details" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col" data-en>Engineering Check &amp; Pillar</th>
+                <th scope="col" data-zh>工程检测项与维度</th>
+                <th scope="col" data-en>Status</th>
+                <th scope="col" data-zh>状态</th>
+                <th scope="col" data-en>Impact</th>
+                <th scope="col" data-zh>扣分</th>
+                <th scope="col" data-en>Deterministic Observed Evidence</th>
+                <th scope="col" data-zh>确定性实测物证</th>
+              </tr>
+            </thead>
+            <tbody id="checksTbody"></tbody>
+          </table>
+        </div>
+
+        <div class="patch-box">
+          <div class="patch-head">
+            <div>
+              <h3 data-en>Tailored Copy-Paste Patch Snippet (Missing JSON-LD &amp; Crawler Rules)</h3>
+              <h3 data-zh>按缺失项自动生成的补丁代码（一键复制直接贴入主题/头部）</h3>
+            </div>
+            <button type="button" class="btn-secondary" id="copyPatchBtn">
+              <span data-en>Copy Patch Snippet</span>
+              <span data-zh>一键复制补丁代码</span>
+            </button>
+          </div>
+          <pre class="patch-pre" id="patchOutput"></pre>
+        </div>
+
+        <div class="telemetry-row">
+          <span id="telemetryLeft"></span>
+          <span id="telemetryRight"></span>
+        </div>
+      </section>
+
+      <section class="sheet" id="sprint-intake">
+        <div class="sheet-head">
+          <h2 data-en>2. Ship Clean Fixes in 48 Hours — $490 / ¥3,999 AI Citation Engineering Sprint</h2>
+          <h2 data-zh>2. 需要工程师直接改代码？48 小时 AI 引用底层急救冲刺（$490 / ¥3,999）</h2>
+          <span class="meta" data-en>Shopify · Next.js · Webflow · WordPress · Zero recurring retainers</span>
+          <span class="meta" data-zh>覆盖 Shopify / Next.js / Webflow / 独立站 · 一次性代码包干无月费</span>
+        </div>
+        <div class="pl-step-divider" aria-hidden="true">
+          <svg class="pl-step-cap" width="58" height="8" viewBox="0 0 58 8" fill="none"><path d="M1 1V7M4.5 2V6M4.5 2.5H34L39 7.5H58" stroke-width="1"/></svg>
+          <span class="pl-step-line"></span>
+          <span class="pl-step-end"></span>
+        </div>
+
+        <div class="boundary-band">
+          <strong data-en>Honest Engineering Boundary — Deterministic Code Fixes Only, Never "#1 LLM Ranking" Hype</strong>
+          <strong data-zh>坦诚工程边界声明 —— 纯确定性爬虫与结构化代码工程，绝不兜售“包排大模型第一”玄学承诺</strong>
+          <p data-en>No agency controls probabilistic LLM ranking outputs. We audit and fix the deterministic engineering walls that blind AI crawlers and shopping agents today: robots.txt blocks, zero-JS SPA gaps, missing /llms.txt, fragmented Product/Shipping/Return/FAQPage JSON-LD, and empty Shopify /api/mcp policy responses. <a href="https://pastlight.dev/ai-citation.html">Read full 48h Sprint deliverables →</a></p>
+          <p data-zh>任何团队都无法操控概率型大模型的最终排名。我们只做 100% 可验收的确定性底层代码工程：解封 robots.txt AI 爬虫、修复零脚本正文空白、补齐 /llms.txt 与全套商品/运费/退换货/FAQPage JSON-LD、修复 Shopify /api/mcp 空数组政策缺陷。<a href="https://pastlight.dev/ai-citation.html">查看 48 小时急救冲刺完整清单 →</a></p>
+        </div>
+
+        <div class="cta-grid">
+          <div class="cta-tier">
+            <div>
+              <div class="cta-tier-name" data-en>Authorized Live Verification Hook</div>
+              <div class="cta-tier-name" data-zh>授权实网复测引流版</div>
+              <div class="cta-tier-price" data-en>$0 · 1-Page Teardown PDF</div>
+              <div class="cta-tier-price" data-zh>¥0 · 免费 1 页实网诊断 PDF</div>
+              <div class="cta-tier-desc" data-en>We inspect your live authorized domain (robots.txt, zero-JS curl vs Chrome DOM diff, /llms.txt, JSON-LD, /api/mcp) and deliver a 1-page PDF in 24h.</div>
+              <div class="cta-tier-desc" data-zh>24 小时内对您的授权公开域名执行实网只读核查（无头双渲染对比 + /api/mcp 复测），回传 1 页暗黑诊断单。</div>
+            </div>
+            <button type="button" class="tier-pick" data-pick-tier="free-teardown" data-en>Request Free 1-Page Teardown →</button>
+            <button type="button" class="tier-pick" data-pick-tier="free-teardown" data-zh>免费申请 1 页实网诊断 →</button>
+          </div>
+          <div class="cta-tier featured">
+            <div>
+              <div class="cta-tier-name" data-en>48h AI Citation Engineering Sprint · Flagship</div>
+              <div class="cta-tier-name" data-zh>48 小时 AI 引用工程急救包 · 主力推荐</div>
+              <div class="cta-tier-price" data-en>$490 · ¥3,999 fixed</div>
+              <div class="cta-tier-price" data-zh>¥3,999 · $490 一口价</div>
+              <div class="cta-tier-desc" data-en>Unblock AI crawlers, ship /llms.txt, unify Product/Offer/Shipping/Return/FAQPage/Organization JSON-LD, fix Shopify /api/mcp policies, and verify >=90/100 score.</div>
+              <div class="cta-tier-desc" data-zh>解封 AI 爬虫规则、部署 /llms.txt、统一商品/运费/退货/FAQ/品牌实体 JSON-LD、修复 /api/mcp 政策空数组并复测达标（≥90 分）。</div>
+            </div>
+            <button type="button" class="tier-pick" data-pick-tier="rescue-490" data-en>Book 48h Sprint ($490 / ¥3,999) →</button>
+            <button type="button" class="tier-pick" data-pick-tier="rescue-490" data-zh>预订 48 小时急救冲刺（¥3,999 / $490）→</button>
+          </div>
+          <div class="cta-tier">
+            <div>
+              <div class="cta-tier-name" data-en>Full Zero-JS SSR + /api/mcp Sprint</div>
+              <div class="cta-tier-name" data-zh>零脚本 SSR 直出 + /api/mcp 全套冲刺</div>
+              <div class="cta-tier-price" data-en>$1,200 · ¥8,999 fixed</div>
+              <div class="cta-tier-price" data-zh>¥8,999 · $1,200 包干</div>
+              <div class="cta-tier-desc" data-en>Eliminate client-only SPA walls on priority landing/product templates, deploy read-only /api/mcp catalog endpoint, and bundle full catalog schema cleanup.</div>
+              <div class="cta-tier-desc" data-zh>彻底消除核心页面纯客户端 SPA 空白墙，部署只读 /api/mcp 目录接口并全量清洗多模板商品结构化数据。</div>
+            </div>
+            <button type="button" class="tier-pick" data-pick-tier="sprint-1200" data-en>Select Full SSR + MCP Sprint ($1,200) →</button>
+            <button type="button" class="tier-pick" data-pick-tier="sprint-1200" data-zh>选择全套冲刺包（¥8,999 / $1,200）→</button>
+          </div>
+        </div>
+
+        <form id="intakeForm" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="targetUrl"><span data-en>Storefront or Website URL *</span><span data-zh>独立站或官网网址 *</span></label>
+              <input type="text" id="targetUrl" required placeholder="https://yourstore.com" />
+            </div>
+            <div class="field">
+              <label for="contactEmail"><span data-en>Work Email or WeChat ID *</span><span data-zh>工作邮箱或微信号 *</span></label>
+              <input type="text" id="contactEmail" required placeholder="founder@yourstore.com / WeChat ID" />
+            </div>
+            <div class="field full">
+              <label for="tierSelect"><span data-en>Service Tier</span><span data-zh>意向服务档位</span></label>
+              <select id="tierSelect">
+                <option value="rescue-490" selected>48h AI Citation Engineering Sprint ($490 / ¥3,999)</option>
+                <option value="free-teardown">Free 1-Page Live AI Citation Diagnostic PDF ($0 · 24h)</option>
+                <option value="sprint-1200">Full Zero-JS SSR + /api/mcp Sprint ($1,200 / ¥8,999)</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="notesField"><span data-en>Local Check Summary &amp; Stack Notes (auto-populated after check)</span><span data-zh>本地体检摘要与技术栈说明（检测后自动填入）</span></label>
+              <textarea class="notes-input" id="notesField" placeholder="Platform (Shopify / Next.js / Webflow), priority URLs, target timeline..."></textarea>
+            </div>
+          </div>
+          <div class="auth-box">
+            <label class="check-item">
+              <input type="checkbox" id="authConfirm" required />
+              <span data-en>I confirm I am the domain owner or legally authorized representative and authorize Past Light to perform read-only public AI citation engineering checks.</span>
+              <span data-zh>我确认是该域名所有者或合法授权代表，授权 Past Light 执行公开只读 AI 引用底层工程核查。</span>
+            </label>
+            <div class="legal-reminder" data-en>Engineering crawler, SSR &amp; Schema.org remediation only — no guaranteed LLM ranking claims. Also checking PDFs? <a href="https://pastlight.dev/pdf-check.html">Try Free Zero-Upload PDF/UA Checker →</a></div>
+            <div class="legal-reminder" data-zh>纯爬虫、直出与 Schema.org 工程整改，不作大模型排名保证。还需排查公开 PDF 无障碍？<a href="https://pastlight.dev/pdf-check.html">试试免费零上传 PDF/UA 体检工具 →</a></div>
+          </div>
+          <div class="status-msg" id="statusMsg" role="status" aria-live="polite"></div>
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">
+              <span data-en>Submit Authorized AI Citation Request →</span>
+              <span data-zh>提交授权 AI 引用诊断 / 急救申请 →</span>
+            </button>
+            <a class="btn-secondary" href="https://pastlight.dev/ai-citation.html" data-en>Full 48h Sprint Breakdown →</a>
+            <a class="btn-secondary" href="https://pastlight.dev/ai-citation.html" data-zh>查看 48h 急救完整说明 →</a>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <div class="caliper-horizon" aria-hidden="true"><span class="caliper-origin"></span></div>
+      <span>Past Light · Zero-Upload AI Search &amp; AI Shopping Citation Checker</span>
+      <span class="footer-links">
+        <a href="https://pastlight.dev/">Home</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="https://pastlight.dev/ai-citation.html">48h AI Sprint</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="https://pastlight.dev/pdf-check.html">Free PDF Checker</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="https://pastlight.dev/ada-audit.html">Shopify ADA</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="https://pastlight.dev/privacy.html">Privacy</a>
+        <span class="nav-notch" aria-hidden="true"></span>
+        <a href="mailto:he2619522@gmail.com">he2619522@gmail.com</a>
+      </span>
+    </footer>
+  </div>
+<script>
+(function () {
+  var root = document.documentElement;
+  var themeBtn = document.getElementById("themeToggle");
+  var btnEn = document.getElementById("btnEn");
+  var btnZh = document.getElementById("btnZh");
+  var robotsInput = document.getElementById("robotsInput");
+  var htmlInput = document.getElementById("htmlInput");
+  var mcpInput = document.getElementById("mcpInput");
+  var runAuditBtn = document.getElementById("runAuditBtn");
+  var sampleFailBtn = document.getElementById("sampleFailBtn");
+  var samplePassBtn = document.getElementById("samplePassBtn");
+  var clearAllBtn = document.getElementById("clearAllBtn");
+  var scanError = document.getElementById("scanError");
+  var resultsSection = document.getElementById("resultsSection");
+  var resMeta = document.getElementById("resMeta");
+  var scoreRingArc = document.getElementById("scoreRingArc");
+  var scoreRingText = document.getElementById("scoreRingText");
+  var scoreGradeLabel = document.getElementById("scoreGradeLabel");
+  var pillarsGrid = document.getElementById("pillarsGrid");
+  var checksTbody = document.getElementById("checksTbody");
+  var patchOutput = document.getElementById("patchOutput");
+  var copyPatchBtn = document.getElementById("copyPatchBtn");
+  var telemetryLeft = document.getElementById("telemetryLeft");
+  var telemetryRight = document.getElementById("telemetryRight");
+  var intakeForm = document.getElementById("intakeForm");
+  var targetUrl = document.getElementById("targetUrl");
+  var contactEmail = document.getElementById("contactEmail");
+  var tierSelect = document.getElementById("tierSelect");
+  var notesField = document.getElementById("notesField");
+  var authConfirm = document.getElementById("authConfirm");
+  var statusMsg = document.getElementById("statusMsg");
+
+  var tabBtns = document.querySelectorAll("[data-tab]");
+  var tabPanels = {
+    robots: document.getElementById("panelRobots"),
+    html: document.getElementById("panelHtml"),
+    mcp: document.getElementById("panelMcp")
+  };
+
+  var AI_BOTS = ["GPTBot", "OAI-SearchBot", "PerplexityBot", "ClaudeBot", "Google-Extended"];
+  var RING_CIRC = 326.73;
+  var lastAudit = null;
+
+  var TIER_LABELS = {
+    "rescue-490": {
+      en: "48h AI Citation Engineering Sprint ($490 / ¥3,999)",
+      zh: "48 小时 AI 引用底层急救冲刺（¥3,999 / $490）"
+    },
+    "free-teardown": {
+      en: "Free 1-Page Live AI Citation Diagnostic PDF ($0 · 24h)",
+      zh: "免费 1 页实网 AI 引用体检 PDF（¥0 · 24 小时交付）"
+    },
+    "sprint-1200": {
+      en: "Full Zero-JS SSR + /api/mcp Sprint ($1,200 / ¥8,999)",
+      zh: "零脚本 SSR 直出 + /api/mcp 全套冲刺（¥8,999 / $1,200）"
+    }
+  };
+
+  function isDark() {
+    var attr = root.getAttribute("data-theme");
+    if (attr === "dark") return true;
+    if (attr === "light") return false;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+
+  function getLang() {
+    return root.getAttribute("data-lang") === "zh" ? "zh" : "en";
+  }
+
+  function syncThemeLabel() {
+    var dark = isDark();
+    themeBtn.textContent = getLang() === "zh" ? (dark ? "亮色" : "暗色") : (dark ? "Light" : "Dark");
+  }
+
+  function syncTierOptions() {
+    var lang = getLang();
+    for (var i = 0; i < tierSelect.options.length; i++) {
+      var opt = tierSelect.options[i];
+      var cfg = TIER_LABELS[opt.value];
+      if (cfg) opt.textContent = cfg[lang];
+    }
+  }
+
+  function syncPlaceholders() {
+    var zh = getLang() === "zh";
+    targetUrl.placeholder = zh ? "https://yourstore.com（官网或独立站网址）" : "https://yourstore.com";
+    contactEmail.placeholder = zh ? "工作邮箱或微信号（如 founder@store.com）" : "founder@yourstore.com or WeChat ID";
+    notesField.placeholder = zh
+      ? "本地体检后会自动写入得分与缺失项，您也可补充所用平台（Shopify / Next.js / Webflow）及期望上线时间。"
+      : "Auto-filled after local check with score & failed items. Add stack (Shopify / Next.js / Webflow) and priority pages.";
+    document.title = zh
+      ? "免费零上传 AI 搜索与智能体购物引用体检工具（100% 浏览器本地）— Past Light"
+      : "Free AI Search & AI Shopping Citation Readiness Checker (Zero-Upload, Browser Local) — Past Light";
+  }
+
+  function syncTabDots() {
+    document.getElementById("tabBtnRobots").classList.toggle("has-data", robotsInput.value.trim().length > 0);
+    document.getElementById("tabBtnHtml").classList.toggle("has-data", htmlInput.value.trim().length > 0);
+    document.getElementById("tabBtnMcp").classList.toggle("has-data", mcpInput.value.trim().length > 0);
+  }
+
+  function syncLangUI() {
+    var lang = getLang();
+    root.setAttribute("lang", lang === "zh" ? "zh-CN" : "en");
+    btnEn.classList.toggle("active", lang === "en");
+    btnZh.classList.toggle("active", lang === "zh");
+    syncThemeLabel();
+    syncTierOptions();
+    syncPlaceholders();
+    if (lastAudit) renderAudit(lastAudit);
+  }
+
+  function setLang(lang) {
+    root.setAttribute("data-lang", lang);
+    try { localStorage.setItem("pl_lang", lang); } catch (e) {}
+    syncLangUI();
+  }
+
+  themeBtn.addEventListener("click", function (ev) {
+    var next = isDark() ? "light" : "dark";
+    function apply() {
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("pl_theme", next); } catch (e) {}
+      syncThemeLabel();
+    }
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!document.startViewTransition || reduce) {
+      apply();
+      return;
+    }
+    var x = ev.clientX || window.innerWidth - 40;
+    var y = ev.clientY || 40;
+    var maxR = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+    var vt = document.startViewTransition(apply);
+    vt.ready.then(function () {
+      document.documentElement.animate(
+        { clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + maxR + "px at " + x + "px " + y + "px)"] },
+        { duration: 480, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" }
+      );
+    }).catch(function () {});
+  });
+
+  btnEn.addEventListener("click", function () { setLang("en"); });
+  btnZh.addEventListener("click", function () { setLang("zh"); });
+
+  tabBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var target = btn.getAttribute("data-tab");
+      tabBtns.forEach(function (b) {
+        var on = b.getAttribute("data-tab") === target;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      Object.keys(tabPanels).forEach(function (k) {
+        tabPanels[k].classList.toggle("active", k === target);
+      });
+    });
+  });
+
+  [robotsInput, htmlInput, mcpInput].forEach(function (el) {
+    el.addEventListener("input", syncTabDots);
+  });
+
+  function escapeHtml(s) {
+    return String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function parseRobotsTxt(raw) {
+    var lines = raw.split(/\r?\n/);
+    var groups = [];
+    var current = null;
+    var sitemaps = [];
+    var prevWasAgent = false;
+
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i].replace(/#.*$/, "").trim();
+      if (!line) {
+        prevWasAgent = false;
+        continue;
+      }
+      var idx = line.indexOf(":");
+      if (idx < 0) continue;
+      var key = line.slice(0, idx).trim().toLowerCase();
+      var val = line.slice(idx + 1).trim();
+      if (key === "sitemap") {
+        if (val) sitemaps.push(val);
+        continue;
+      }
+      if (key === "user-agent") {
+        if (!current || !prevWasAgent) {
+          current = { agents: [], rules: [] };
+          groups.push(current);
+        }
+        if (val) current.agents.push(val.toLowerCase());
+        prevWasAgent = true;
+      } else if ((key === "disallow" || key === "allow") && current) {
+        current.rules.push({ type: key, path: val });
+        prevWasAgent = false;
+      }
+    }
+
+    function evalBot(botName) {
+      var botLc = botName.toLowerCase();
+      var matchedRules = [];
+      var wildcardRules = [];
+      for (var g = 0; g < groups.length; g++) {
+        var grp = groups[g];
+        var exactHit = false;
+        var wildHit = false;
+        for (var a = 0; a < grp.agents.length; a++) {
+          var ag = grp.agents[a];
+          if (ag === botLc || (ag !== "*" && botLc.indexOf(ag) === 0)) exactHit = true;
+          if (ag === "*") wildHit = true;
+        }
+        if (exactHit) matchedRules = matchedRules.concat(grp.rules);
+        else if (wildHit) wildcardRules = wildcardRules.concat(grp.rules);
+      }
+      var rules = matchedRules.length > 0 ? matchedRules : wildcardRules;
+      var bestAllow = -1;
+      var bestDisallow = -1;
+      var blockedRoot = false;
+      for (var r = 0; r < rules.length; r++) {
+        var rule = rules[r];
+        if (!rule.path) continue;
+        if (rule.path === "/" || rule.path === "/*") {
+          if (rule.type === "allow") bestAllow = Math.max(bestAllow, rule.path.length);
+          if (rule.type === "disallow") bestDisallow = Math.max(bestDisallow, rule.path.length);
+        }
+      }
+      if (bestDisallow >= 0 && bestDisallow > bestAllow) {
+        blockedRoot = true;
+      }
+      return {
+        bot: botName,
+        blocked: blockedRoot,
+        explicitGroup: matchedRules.length > 0
+      };
+    }
+
+    var botResults = [];
+    var blockedBots = [];
+    for (var b = 0; b < AI_BOTS.length; b++) {
+      var res = evalBot(AI_BOTS[b]);
+      botResults.push(res);
+      if (res.blocked) blockedBots.push(res.bot);
+    }
+
+    return {
+      provided: raw.trim().length > 0,
+      botResults: botResults,
+      blockedBots: blockedBots,
+      sitemaps: sitemaps
+    };
+  }
+
+  function flattenJsonLdNodes(parsed) {
+    var nodes = [];
+    function walk(obj) {
+      if (!obj || typeof obj !== "object") return;
+      if (Array.isArray(obj)) {
+        for (var i = 0; i < obj.length; i++) walk(obj[i]);
+        return;
+      }
+      if (obj["@type"]) nodes.push(obj);
+      if (Array.isArray(obj["@graph"])) walk(obj["@graph"]);
+      var keys = Object.keys(obj);
+      for (var k = 0; k < keys.length; k++) {
+        var key = keys[k];
+        if (key === "@graph") continue;
+        var val = obj[key];
+        if (val && typeof val === "object") walk(val);
+      }
+    }
+    walk(parsed);
+    return nodes;
+  }
+
+  function hasType(node, targetType) {
+    if (!node || !node["@type"]) return false;
+    var t = node["@type"];
+    var lc = targetType.toLowerCase();
+    if (Array.isArray(t)) {
+      for (var i = 0; i < t.length; i++) {
+        if (String(t[i]).toLowerCase() === lc) return true;
+      }
+      return false;
+    }
+    return String(t).toLowerCase() === lc;
+  }
+
+  function parseHtmlAndSchema(raw) {
+    var trimmed = raw.trim();
+    var result = {
+      provided: trimmed.length > 0,
+      isJsonOnly: false,
+      title: "",
+      metaDesc: "",
+      h1Text: "",
+      canonical: "",
+      robotsMetaBlocked: false,
+      staticChars: 0,
+      staticWords: 0,
+      spaEmptyWall: false,
+      llmsLinkFound: false,
+      jsonLdBlocks: 0,
+      jsonLdErrors: 0,
+      productCount: 0,
+      hasProductOrService: false,
+      hasOffer: false,
+      hasPrice: false,
+      hasCurrency: false,
+      hasAvailability: false,
+      hasSkuOrGtin: false,
+      hasShippingDetails: false,
+      hasReturnPolicy: false,
+      hasFaqPage: false,
+      hasOrganization: false,
+      orgSameAsCount: 0,
+      detectedBrand: "",
+      detectedProduct: ""
+    };
+    if (!trimmed) return result;
+
+    var rawJsonScripts = [];
+    if (trimmed.charAt(0) === "{" || trimmed.charAt(0) === "[") {
+      result.isJsonOnly = true;
+      rawJsonScripts.push(trimmed);
+    } else {
+      var parser = new DOMParser();
+      var doc = parser.parseFromString(trimmed, "text/html");
+      var titleEl = doc.querySelector("title");
+      result.title = titleEl ? (titleEl.textContent || "").trim() : "";
+      var descEl = doc.querySelector('meta[name="description"]');
+      result.metaDesc = descEl ? (descEl.getAttribute("content") || "").trim() : "";
+      var h1El = doc.querySelector("h1");
+      result.h1Text = h1El ? (h1El.textContent || "").replace(/\s+/g, " ").trim() : "";
+      var canEl = doc.querySelector('link[rel="canonical"]');
+      result.canonical = canEl ? (canEl.getAttribute("href") || "").trim() : "";
+
+      var metaRobots = doc.querySelectorAll('meta[name="robots"], meta[name="googlebot"], meta[name="gptbot"]');
+      metaRobots.forEach(function (m) {
+        var c = (m.getAttribute("content") || "").toLowerCase();
+        if (/\b(noindex|noai|noimageai)\b/.test(c)) result.robotsMetaBlocked = true;
+      });
+
+      if (doc.querySelector('a[href*="llms.txt"], link[href*="llms.txt"]')) {
+        result.llmsLinkFound = true;
+      }
+
+      var scripts = doc.querySelectorAll('script[type="application/ld+json"]');
+      scripts.forEach(function (s) {
+        if ((s.textContent || "").trim()) rawJsonScripts.push(s.textContent.trim());
+      });
+
+      var cloneBody = doc.body ? doc.body.cloneNode(true) : null;
+      if (cloneBody) {
+        var hasRootShell = Boolean(cloneBody.querySelector("#root, #app, #__next, #__nuxt"));
+        var noscriptText = "";
+        cloneBody.querySelectorAll("noscript").forEach(function (n) {
+          noscriptText += " " + (n.textContent || "");
+        });
+        cloneBody.querySelectorAll("script, style, noscript, svg, template").forEach(function (n) {
+          n.remove();
+        });
+        var visibleText = (cloneBody.textContent || "").replace(/\s+/g, " ").trim();
+        result.staticChars = visibleText.length;
+        result.staticWords = visibleText ? visibleText.split(/\s+/).length : 0;
+        var jsRequiredHint = /enable javascript|requires javascript|javascript is required/i.test(noscriptText + " " + visibleText);
+        if (result.staticChars < 120 && (hasRootShell || jsRequiredHint || result.staticChars < 40)) {
+          result.spaEmptyWall = true;
+        }
+      }
+    }
+
+    var allNodes = [];
+    for (var sIdx = 0; sIdx < rawJsonScripts.length; sIdx++) {
+      result.jsonLdBlocks += 1;
+      try {
+        var parsed = JSON.parse(rawJsonScripts[sIdx]);
+        allNodes = allNodes.concat(flattenJsonLdNodes(parsed));
+      } catch (e) {
+        result.jsonLdErrors += 1;
+      }
+    }
+
+    for (var nIdx = 0; nIdx < allNodes.length; nIdx++) {
+      var node = allNodes[nIdx];
+      if (hasType(node, "Product")) {
+        result.productCount += 1;
+        result.hasProductOrService = true;
+        if (!result.detectedProduct && node.name) result.detectedProduct = String(node.name).trim();
+        if (node.sku || node.gtin || node.gtin13 || node.gtin12 || node.gtin14 || node.mpn) result.hasSkuOrGtin = true;
+        if (node.brand) {
+          if (typeof node.brand === "string" && !result.detectedBrand) result.detectedBrand = node.brand.trim();
+          else if (node.brand.name && !result.detectedBrand) result.detectedBrand = String(node.brand.name).trim();
+        }
+      }
+      if (hasType(node, "SoftwareApplication") || hasType(node, "Service")) {
+        result.hasProductOrService = true;
+        if (!result.detectedProduct && node.name) result.detectedProduct = String(node.name).trim();
+      }
+      if (hasType(node, "Offer") || hasType(node, "AggregateOffer")) {
+        result.hasOffer = true;
+        if (node.price !== undefined && String(node.price).trim() !== "") result.hasPrice = true;
+        if (node.lowPrice !== undefined && String(node.lowPrice).trim() !== "") result.hasPrice = true;
+        if (node.priceCurrency) result.hasCurrency = true;
+        if (node.availability) result.hasAvailability = true;
+        if (node.shippingDetails) result.hasShippingDetails = true;
+        if (node.hasMerchantReturnPolicy) result.hasReturnPolicy = true;
+        if (node.sku || node.gtin || node.gtin13) result.hasSkuOrGtin = true;
+      }
+      if (hasType(node, "OfferShippingDetails")) result.hasShippingDetails = true;
+      if (hasType(node, "MerchantReturnPolicy")) result.hasReturnPolicy = true;
+      if (hasType(node, "FAQPage")) result.hasFaqPage = true;
+      if (hasType(node, "Organization") || hasType(node, "Corporation") || hasType(node, "OnlineStore") || hasType(node, "LocalBusiness")) {
+        result.hasOrganization = true;
+        if (!result.detectedBrand && node.name) result.detectedBrand = String(node.name).trim();
+        if (Array.isArray(node.sameAs)) {
+          result.orgSameAsCount = Math.max(result.orgSameAsCount, node.sameAs.filter(Boolean).length);
+        } else if (typeof node.sameAs === "string" && node.sameAs.trim()) {
+          result.orgSameAsCount = Math.max(result.orgSameAsCount, 1);
+        }
+      }
+    }
+
+    return result;
+  }
+
+  function parseMcpResponse(raw) {
+    var trimmed = raw.trim();
+    var res = {
+      provided: trimmed.length > 0,
+      validJson: false,
+      emptyArrayBug: false,
+      policyItemsCount: 0,
+      detailEn: "",
+      detailZh: ""
+    };
+    if (!trimmed) return res;
+    try {
+      var data = JSON.parse(trimmed);
+      res.validJson = true;
+      if (Array.isArray(data)) {
+        if (data.length === 0) {
+          res.emptyArrayBug = true;
+          res.detailEn = "Shopify /api/mcp returned raw empty array [] — AI agents see zero shipping/return policies.";
+          res.detailZh = "Shopify /api/mcp 返回空数组 [] —— AI 导购读取不到任何运费与退换货政策。";
+        } else {
+          res.policyItemsCount = data.length;
+          res.detailEn = "/api/mcp array contains " + data.length + " populated item(s).";
+          res.detailZh = "/api/mcp 返回数组包含 " + data.length + " 条有效政策/商品记录。";
+        }
+        return res;
+      }
+      var content = data && data.result && Array.isArray(data.result.content) ? data.result.content : null;
+      if (content) {
+        if (content.length === 0) {
+          res.emptyArrayBug = true;
+        } else {
+          var nonEmptyHits = 0;
+          var emptyArraySeen = false;
+          for (var i = 0; i < content.length; i++) {
+            var item = content[i];
+            if (item && typeof item.text === "string") {
+              var inner = item.text.trim();
+              if (inner === "[]" || inner === "{}") {
+                emptyArraySeen = true;
+              } else {
+                try {
+                  var innerObj = JSON.parse(inner);
+                  if (Array.isArray(innerObj)) {
+                    if (innerObj.length === 0) emptyArraySeen = true;
+                    else nonEmptyHits += innerObj.length;
+                  } else if (innerObj && Array.isArray(innerObj.policies)) {
+                    if (innerObj.policies.length === 0) emptyArraySeen = true;
+                    else nonEmptyHits += innerObj.policies.length;
+                  } else if (innerObj && Object.keys(innerObj).length > 0) {
+                    nonEmptyHits += 1;
+                  }
+                } catch (err) {
+                  if (inner.length > 20) nonEmptyHits += 1;
+                }
+              }
+            }
+          }
+          if (nonEmptyHits === 0 && emptyArraySeen) {
+            res.emptyArrayBug = true;
+          } else {
+            res.policyItemsCount = nonEmptyHits;
+          }
+        }
+      } else if (data && Array.isArray(data.policies)) {
+        if (data.policies.length === 0) res.emptyArrayBug = true;
+        else res.policyItemsCount = data.policies.length;
+      } else if (data && data.error) {
+        res.emptyArrayBug = true;
+      } else {
+        res.policyItemsCount = Object.keys(data || {}).length;
+      }
+
+      if (res.emptyArrayBug) {
+        res.detailEn = "Shopify /api/mcp empty-array [] policy bug detected — store policies are unpublished or empty in MCP response.";
+        res.detailZh = "检出 Shopify /api/mcp 空数组 [] 政策漏洞 —— 门店退换货与运费条款未向智能体通道发布。";
+      } else {
+        res.detailEn = "Valid non-empty /api/mcp JSON payload (" + res.policyItemsCount + " structured entries found).";
+        res.detailZh = "/api/mcp 返回有效非空 JSON（检出 " + res.policyItemsCount + " 条结构化条款/数据）。";
+      }
+    } catch (e) {
+      res.validJson = false;
+      res.detailEn = "Malformed /api/mcp JSON payload (syntax error prevents agent parsing).";
+      res.detailZh = "/api/mcp JSON 语法解析失败，智能体无法读取。";
+    }
+    return res;
+  }
+
+  function buildTailoredPatch(robots, htmlRes, mcpRes) {
+    var graph = [];
+    var brand = htmlRes.detectedBrand || "Your Brand Name";
+    var prod = htmlRes.detectedProduct || htmlRes.h1Text || htmlRes.title || "Flagship Product";
+    var url = htmlRes.canonical || "https://yourstore.com/products/flagship-product";
+    var origin = "https://yourstore.com";
+    try {
+      origin = new URL(url).origin;
+    } catch (e) {}
+
+    if (!htmlRes.hasOrganization || htmlRes.orgSameAsCount === 0) {
+      graph.push({
+        "@type": "Organization",
+        "@id": origin + "/#organization",
+        "name": brand,
+        "url": origin,
+        "sameAs": [
+          "https://www.linkedin.com/company/your-brand",
+          "https://github.com/your-brand"
+        ]
+      });
+    }
+
+    if (!htmlRes.hasProductOrService || !htmlRes.hasOffer || !htmlRes.hasPrice || !htmlRes.hasAvailability || !htmlRes.hasShippingDetails || !htmlRes.hasReturnPolicy) {
+      var offerObj = {
+        "@type": "Offer",
+        "url": url,
+        "priceCurrency": "USD",
+        "price": "199.00",
+        "availability": "https://schema.org/InStock",
+        "itemCondition": "https://schema.org/NewCondition"
+      };
+      if (!htmlRes.hasShippingDetails) {
+        offerObj.shippingDetails = {
+          "@type": "OfferShippingDetails",
+          "shippingRate": { "@type": "MonetaryAmount", "value": "0.00", "currency": "USD" },
+          "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "US" },
+          "deliveryTime": {
+            "@type": "ShippingDeliveryTime",
+            "handlingTime": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 2, "unitCode": "DAY" },
+            "transitTime": { "@type": "QuantitativeValue", "minValue": 3, "maxValue": 5, "unitCode": "DAY" }
+          }
+        };
+      }
+      if (!htmlRes.hasReturnPolicy) {
+        offerObj.hasMerchantReturnPolicy = {
+          "@type": "MerchantReturnPolicy",
+          "applicableCountry": "US",
+          "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+          "merchantReturnDays": 30,
+          "returnMethod": "https://schema.org/ReturnByMail",
+          "returnFees": "https://schema.org/FreeReturn"
+        };
+      }
+      graph.push({
+        "@type": "Product",
+        "name": prod,
+        "sku": "SKU-001",
+        "gtin13": "0000000000000",
+        "brand": { "@type": "Brand", "name": brand },
+        "offers": offerObj
+      });
+    }
+
+    if (!htmlRes.hasFaqPage) {
+      graph.push({
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the shipping & return policy for " + prod + "?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Orders ship within 1-2 business days and include a 30-day return window."
+            }
+          }
+        ]
+      });
+    }
+
+    var blocks = [];
+    if (graph.length > 0) {
+      var ldObj = { "@context": "https://schema.org", "@graph": graph };
+      blocks.push('<script type="application/ld+json">\n' + JSON.stringify(ldObj, null, 2) + "\n</" + "script>");
+    }
+    if (robots.blockedBots.length > 0 || (robots.provided && robots.sitemaps.length === 0)) {
+      var rLines = [];
+      for (var i = 0; i < robots.blockedBots.length; i++) {
+        rLines.push("User-agent: " + robots.blockedBots[i] + "\nAllow: /");
+      }
+      if (robots.sitemaps.length === 0) {
+        rLines.push("Sitemap: " + origin + "/sitemap.xml");
+      }
+      blocks.push("robots.txt patch:\n" + rLines.join("\n\n"));
+    }
+    if (mcpRes.emptyArrayBug) {
+      blocks.push("Shopify Admin fix:\nSettings -> Policies -> Publish Return, Shipping & Privacy policies so POST /api/mcp returns populated policy objects instead of [].");
+    }
+    if (blocks.length === 0) {
+      return "All checked robots.txt, JSON-LD, and /api/mcp signals passed — zero emergency patches required.";
+    }
+    return blocks.join("\n\n");
+  }
+
+  function runDeterministicAudit() {
+    var t0 = performance.now();
+    var rRaw = robotsInput.value;
+    var hRaw = htmlInput.value;
+    var mRaw = mcpInput.value;
+    if (!rRaw.trim() && !hRaw.trim() && !mRaw.trim()) {
+      scanError.textContent = getLang() === "zh"
+        ? "请先在任意标签页粘贴 robots.txt / HTML / MCP 内容，或点击上方“一键试跑”样例。"
+        : "Paste robots.txt, HTML/JSON-LD, or /api/mcp JSON first — or click a 1-click sample above.";
+      return;
+    }
+    scanError.textContent = "";
+
+    var robots = parseRobotsTxt(rRaw);
+    var htmlRes = parseHtmlAndSchema(hRaw);
+    var mcpRes = parseMcpResponse(mRaw);
+
+    var p1 = 25;
+    var p2 = 25;
+    var p3 = 25;
+    var p4 = 25;
+    var checks = [];
+
+    function addChk(pillarIdx, pillarEn, pillarZh, titleEn, titleZh, status, delta, evEn, evZh) {
+      if (pillarIdx === 1) p1 = Math.max(0, p1 - delta);
+      if (pillarIdx === 2) p2 = Math.max(0, p2 - delta);
+      if (pillarIdx === 3) p3 = Math.max(0, p3 - delta);
+      if (pillarIdx === 4) p4 = Math.max(0, p4 - delta);
+      checks.push({
+        pillarIdx: pillarIdx,
+        pillarEn: pillarEn,
+        pillarZh: pillarZh,
+        titleEn: titleEn,
+        titleZh: titleZh,
+        status: status,
+        delta: delta,
+        evEn: evEn,
+        evZh: evZh
+      });
+    }
+
+    if (!robots.provided) {
+      addChk(1, "Crawler Access", "爬虫放行", "robots.txt AI Crawler Rules", "robots.txt AI 爬虫规则", "WARN", 12, "No robots.txt pasted — unable to verify GPTBot, OAI-SearchBot, PerplexityBot, ClaudeBot, or Google-Extended.", "未粘贴 robots.txt —— 无法核验五大 AI 爬虫是否被误封。");
+    } else {
+      if (robots.blockedBots.length > 0) {
+        var botDed = Math.min(20, robots.blockedBots.length * 5);
+        addChk(1, "Crawler Access", "爬虫放行", "AI Crawler Access (5 Core Bots)", "五大 AI 爬虫放行状态", "FAIL", botDed, "Blocked by Disallow: / — " + robots.blockedBots.join(", ") + ".", "被 Disallow: / 拦截：" + robots.blockedBots.join(", ") + "。");
+      } else {
+        addChk(1, "Crawler Access", "爬虫放行", "AI Crawler Access (5 Core Bots)", "五大 AI 爬虫放行状态", "PASS", 0, "All 5 crawlers allowed: GPTBot, OAI-SearchBot, PerplexityBot, ClaudeBot, Google-Extended.", "五大核心 AI 爬虫均未受阻：GPTBot、OAI-SearchBot、PerplexityBot、ClaudeBot、Google-Extended。");
+      }
+      if (robots.sitemaps.length === 0) {
+        addChk(1, "Crawler Access", "爬虫放行", "Sitemap Directive in robots.txt", "robots.txt Sitemap 声明", "FAIL", 5, "Missing Sitemap: directive — slows AI crawler discovery of product/docs URLs.", "缺失 Sitemap: 声明，降低 AI 爬虫发现商品与文档页的效率。");
+      } else {
+        addChk(1, "Crawler Access", "爬虫放行", "Sitemap Directive in robots.txt", "robots.txt Sitemap 声明", "PASS", 0, "Found " + robots.sitemaps.length + " Sitemap directive(s): " + robots.sitemaps[0].slice(0, 72), "已声明 " + robots.sitemaps.length + " 个 Sitemap：" + robots.sitemaps[0].slice(0, 72));
+      }
+    }
+
+    if (!htmlRes.provided) {
+      addChk(2, "No-JS Readability", "无脚本可读性", "Static HTML No-JS Visibility", "无 JS 原始 HTML 可读性", "WARN", 15, "No page HTML pasted — unable to check zero-JS SPA walls or headings.", "未粘贴页面 HTML —— 无法核验零脚本 SPA 空白风险。");
+    } else if (htmlRes.isJsonOnly) {
+      addChk(2, "No-JS Readability", "无脚本可读性", "Static HTML No-JS Visibility", "无 JS 原始 HTML 可读性", "WARN", 10, "Standalone JSON-LD pasted (no full HTML). Paste View-Source HTML to verify zero-JS readability.", "仅粘贴了纯 JSON-LD；建议粘贴完整网页源代码以检测零脚本 SPA 空白墙。");
+    } else {
+      if (htmlRes.spaEmptyWall || htmlRes.staticChars < 120) {
+        addChk(2, "No-JS Readability", "无脚本可读性", "Zero-JS Static Text Layer", "零脚本静态正文可读层", "FAIL", 18, "Empty SPA shell / low static text (" + htmlRes.staticChars + " chars without JS) — AI fetchers that skip hydration see blank content.", "疑似纯客户端 SPA 空壳（无 JS 仅 " + htmlRes.staticChars + " 字符），跳过脚本渲染的 AI 爬虫只能读到空白页。");
+      } else {
+        addChk(2, "No-JS Readability", "无脚本可读性", "Zero-JS Static Text Layer", "零脚本静态正文可读层", "PASS", 0, "Rich server-rendered text visible without JS (" + htmlRes.staticChars + " chars / " + htmlRes.staticWords + " words).", "无 JS 状态下具备完整直出正文（" + htmlRes.staticChars + " 字符 / " + htmlRes.staticWords + " 词）。");
+      }
+      if (!htmlRes.title || !htmlRes.h1Text || htmlRes.robotsMetaBlocked) {
+        var mGapsEn = [];
+        var mGapsZh = [];
+        if (!htmlRes.title) { mGapsEn.push("missing <title>"); mGapsZh.push("缺 <title>"); }
+        if (!htmlRes.h1Text) { mGapsEn.push("missing <h1>"); mGapsZh.push("缺 <h1>"); }
+        if (htmlRes.robotsMetaBlocked) { mGapsEn.push("meta robots blocks indexing/AI"); mGapsZh.push("meta robots 含 noindex/noai 限制"); }
+        addChk(2, "No-JS Readability", "无脚本可读性", "Document Title, H1 & Meta Directives", "标题、H1 与 Meta 索引指令", "FAIL", 7, mGapsEn.join("; ") + ".", mGapsZh.join("；") + "。");
+      } else {
+        addChk(2, "No-JS Readability", "无脚本可读性", "Document Title, H1 & Meta Directives", "标题、H1 与 Meta 索引指令", "PASS", 0, "Clean <title>, <h1> ('" + htmlRes.h1Text.slice(0, 46) + "'), and indexable meta directives.", "已检出完整 <title>、<h1>（'" + htmlRes.h1Text.slice(0, 38) + "'）且无 noindex/noai 拦截。");
+      }
+    }
+
+    if (!htmlRes.provided) {
+      addChk(3, "Commerce Schema", "商贸结构化", "Product / Offer JSON-LD", "Product / Offer JSON-LD", "WARN", 15, "No HTML or JSON-LD pasted.", "未粘贴 HTML 或 JSON-LD。");
+    } else {
+      if (htmlRes.jsonLdErrors > 0) {
+        addChk(3, "Commerce Schema", "商贸结构化", "JSON-LD Syntax Validity", "JSON-LD 语法合法性", "FAIL", 8, htmlRes.jsonLdErrors + " malformed JSON-LD script block(s) failed JSON.parse().", htmlRes.jsonLdErrors + " 个 JSON-LD 块存在语法错误，解析直接失败。");
+      }
+      if (!htmlRes.hasProductOrService || !htmlRes.hasOffer || !htmlRes.hasPrice || !htmlRes.hasAvailability) {
+        var sMissEn = [];
+        var sMissZh = [];
+        if (!htmlRes.hasProductOrService) { sMissEn.push("Product/Offer root"); sMissZh.push("缺 Product/Service 实体"); }
+        if (!htmlRes.hasOffer) { sMissEn.push("Offer"); sMissZh.push("缺 Offer"); }
+        if (!htmlRes.hasPrice) { sMissEn.push("price"); sMissZh.push("缺 price"); }
+        if (!htmlRes.hasAvailability) { sMissEn.push("availability"); sMissZh.push("缺 availability 库存状态"); }
+        addChk(3, "Commerce Schema", "商贸结构化", "Product + Offer (price & availability)", "Product + Offer 报价与库存字段", "FAIL", 13, "Missing core commerce schema: " + sMissEn.join(", ") + ".", "缺失核心商贸结构化字段：" + sMissZh.join("、") + "。");
+      } else {
+        addChk(3, "Commerce Schema", "商贸结构化", "Product + Offer (price & availability)", "Product + Offer 报价与库存字段", "PASS", 0, "Valid Product + Offer with price, currency, availability" + (htmlRes.hasSkuOrGtin ? ", and SKU/GTIN." : " (add SKU/GTIN for shopping feeds)."), "已检出完整 Product + Offer 报价、币种与库存状态" + (htmlRes.hasSkuOrGtin ? "及 SKU/GTIN。" : "（建议补充 SKU/GTIN）。"));
+      }
+      if (!htmlRes.hasShippingDetails || !htmlRes.hasReturnPolicy) {
+        var polMissEn = [];
+        var polMissZh = [];
+        if (!htmlRes.hasShippingDetails) { polMissEn.push("OfferShippingDetails"); polMissZh.push("缺 OfferShippingDetails 运费结构"); }
+        if (!htmlRes.hasReturnPolicy) { polMissEn.push("MerchantReturnPolicy"); polMissZh.push("缺 MerchantReturnPolicy 退换货结构"); }
+        addChk(3, "Commerce Schema", "商贸结构化", "Shipping & Return Policy Schema", "运费与退换货政策 Schema", "FAIL", 12, "Missing " + polMissEn.join(" & ") + " — required for ChatGPT Shopping merchant trust.", "缺失 " + polMissZh.join("、") + " —— AI 购物导购核心信任字段。");
+      } else {
+        addChk(3, "Commerce Schema", "商贸结构化", "Shipping & Return Policy Schema", "运费与退换货政策 Schema", "PASS", 0, "Both OfferShippingDetails and MerchantReturnPolicy verified in JSON-LD.", "已验证 OfferShippingDetails 运费与 MerchantReturnPolicy 退换货政策 Schema。");
+      }
+    }
+
+    if (!htmlRes.provided && !mcpRes.provided) {
+      addChk(4, "AI Policy & Trust", "信任与政策信号", "Trust Entities & Policy Signals", "实体信任与政策信号", "WARN", 15, "No HTML/JSON-LD or /api/mcp payload provided.", "未提供 HTML/JSON-LD 或 /api/mcp 报文。");
+    } else {
+      if (!htmlRes.hasOrganization || htmlRes.orgSameAsCount === 0) {
+        addChk(4, "AI Policy & Trust", "信任与政策信号", "Organization Entity & sameAs Graph", "Organization 品牌实体与 sameAs 权威外链", "FAIL", 7, htmlRes.hasOrganization ? "Organization schema lacks sameAs authority links." : "Missing Organization JSON-LD entity and sameAs identity links.", htmlRes.hasOrganization ? "Organization 缺少 sameAs 外部权威实体验证链接。" : "缺失 Organization 品牌实体与 sameAs 身份图谱链接。");
+      } else {
+        addChk(4, "AI Policy & Trust", "信任与政策信号", "Organization Entity & sameAs Graph", "Organization 品牌实体与 sameAs 权威外链", "PASS", 0, "Organization entity present with " + htmlRes.orgSameAsCount + " sameAs authority link(s).", "已声明 Organization 品牌实体并绑定 " + htmlRes.orgSameAsCount + " 条 sameAs 权威外链。");
+      }
+
+      if (!htmlRes.hasFaqPage) {
+        addChk(4, "AI Policy & Trust", "信任与政策信号", "FAQPage Answer Schema", "FAQPage 问答结构化数据", "FAIL", 5, "Missing FAQPage schema — misses structured Q&A citation chunks for Perplexity & ChatGPT.", "缺失 FAQPage 结构化问答，错失 AI 搜索高频引用片段来源。");
+      } else {
+        addChk(4, "AI Policy & Trust", "信任与政策信号", "FAQPage Answer Schema", "FAQPage 问答结构化数据", "PASS", 0, "FAQPage structured Q&A schema detected.", "已检出 FAQPage 结构化问答数据。");
+      }
+
+      if (!htmlRes.isJsonOnly && htmlRes.provided) {
+        if (!htmlRes.canonical || !/^https?:\/\//i.test(htmlRes.canonical)) {
+          addChk(4, "AI Policy & Trust", "信任与政策信号", "Canonical URL Link", "Canonical 规范网址声明", "FAIL", 5, "Missing absolute <link rel=\"canonical\"> URL — risks fragmented AI citations across UTM/variant URLs.", "缺失绝对路径 <link rel=\"canonical\">，易导致变体/带参链接分散 AI 引用权重。");
+        } else {
+          addChk(4, "AI Policy & Trust", "信任与政策信号", "Canonical URL Link", "Canonical 规范网址声明", "PASS", 0, "Valid canonical link: " + htmlRes.canonical.slice(0, 70), "规范链接有效：" + htmlRes.canonical.slice(0, 70));
+        }
+      }
+
+      if (mcpRes.provided) {
+        if (!mcpRes.validJson || mcpRes.emptyArrayBug) {
+          addChk(4, "AI Policy & Trust", "信任与政策信号", "Shopify /api/mcp Policy Payload", "Shopify /api/mcp 政策返回检查", "FAIL", 8, mcpRes.detailEn, mcpRes.detailZh);
+        } else {
+          addChk(4, "AI Policy & Trust", "信任与政策信号", "Shopify /api/mcp Policy Payload", "Shopify /api/mcp 政策返回检查", "PASS", 0, mcpRes.detailEn, mcpRes.detailZh);
+        }
+      }
+    }
+
+    var totalScore = Math.max(0, Math.min(100, p1 + p2 + p3 + p4));
+    var grade = totalScore >= 85 ? "AI-READY" : (totalScore >= 55 ? "ATTENTION" : "CRITICAL");
+    var patchText = buildTailoredPatch(robots, htmlRes, mcpRes);
+    var elapsedMs = Math.max(1, Math.round(performance.now() - t0));
+
+    lastAudit = {
+      totalScore: totalScore,
+      grade: grade,
+      pillars: [
+        { idx: 1, en: "Crawler Access", zh: "AI 爬虫放行", score: p1, max: 25, descEn: robots.provided ? (robots.blockedBots.length ? (robots.blockedBots.length + " bot(s) blocked") : "5/5 AI bots allowed") : "robots.txt not provided", descZh: robots.provided ? (robots.blockedBots.length ? (robots.blockedBots.length + " 个爬虫被拦") : "五大 AI 爬虫均放行") : "未提供 robots.txt" },
+        { idx: 2, en: "No-JS Readability", zh: "无脚本可读性", score: p2, max: 25, descEn: htmlRes.provided && !htmlRes.isJsonOnly ? (htmlRes.staticChars + " static chars" + (htmlRes.spaEmptyWall ? " · SPA wall" : "")) : "HTML not full", descZh: htmlRes.provided && !htmlRes.isJsonOnly ? ("无 JS 正文 " + htmlRes.staticChars + " 字符" + (htmlRes.spaEmptyWall ? " · SPA 空壳" : "")) : "未提供完整 HTML" },
+        { idx: 3, en: "Commerce Schema", zh: "商贸结构化", score: p3, max: 25, descEn: htmlRes.jsonLdBlocks + " JSON-LD block(s) parsed", descZh: "已解析 " + htmlRes.jsonLdBlocks + " 块 JSON-LD" },
+        { idx: 4, en: "AI Policy & Trust", zh: "政策与实体信任", score: p4, max: 25, descEn: mcpRes.emptyArrayBug ? "/api/mcp [] policy bug" : (htmlRes.hasOrganization ? "Org + canonical checked" : "Trust graph incomplete"), descZh: mcpRes.emptyArrayBug ? "检出 /api/mcp 空数组漏洞" : (htmlRes.hasOrganization ? "品牌实体与规范链已核" : "实体信任图谱不完整") }
+      ],
+      checks: checks,
+      patchText: patchText,
+      canonical: htmlRes.canonical,
+      elapsedMs: elapsedMs
+    };
+
+    renderAudit(lastAudit);
+  }
+
+  function renderAudit(a) {
+    var zh = getLang() === "zh";
+    resultsSection.hidden = false;
+    var failCount = a.checks.filter(function (c) { return c.status === "FAIL"; }).length;
+    resMeta.textContent = (zh ? "本地耗时 " : "Local parse ") + a.elapsedMs + "ms · " + failCount + (zh ? " 项不通过 · 0 字节上传" : " failed check(s) · 0 bytes uploaded");
+
+    var offset = RING_CIRC * (1 - a.totalScore / 100);
+    scoreRingArc.setAttribute("stroke-dashoffset", offset.toFixed(2));
+    var toneColor = a.totalScore >= 85 ? "var(--ok)" : (a.totalScore >= 55 ? "var(--warn)" : "var(--accent)");
+    scoreRingArc.style.stroke = toneColor;
+    scoreRingText.textContent = String(a.totalScore);
+    scoreGradeLabel.className = "ring-grade " + (a.totalScore >= 85 ? "c-pass" : (a.totalScore >= 55 ? "c-warn" : "c-fail"));
+    scoreGradeLabel.textContent = a.grade === "AI-READY"
+      ? (zh ? "AI-READY · 引用友好" : "AI-READY · STRONG SIGNALS")
+      : (a.grade === "ATTENTION"
+        ? (zh ? "ATTENTION · 存在明显盲区" : "ATTENTION · CITATION GAPS")
+        : (zh ? "CRITICAL · 严重拦截/隐身" : "CRITICAL · BLIND TO AI AGENTS"));
+
+    var pCards = [];
+    for (var i = 0; i < a.pillars.length; i++) {
+      var p = a.pillars[i];
+      var pct = Math.round((p.score / p.max) * 100);
+      var isLow = p.score < 16;
+      var scCls = p.score >= 21 ? "c-pass" : (p.score >= 14 ? "c-warn" : "c-fail");
+      pCards.push(
+        "<div class='pillar-card" + (isLow ? " focal" : "") + "'>" +
+        "<div class='pillar-head'><span class='pillar-name'>" + escapeHtml(zh ? p.zh : p.en) + "</span><span class='pillar-score " + scCls + "'>" + p.score + "/" + p.max + "</span></div>" +
+        "<div class='pillar-bar'><div class='pillar-bar-fill' style='width:" + pct + "%'></div></div>" +
+        "<div class='pillar-desc'>" + escapeHtml(zh ? p.descZh : p.descEn) + "</div>" +
+        "</div>"
+      );
+    }
+    pillarsGrid.innerHTML = pCards.join("");
+
+    var rows = [];
+    for (var j = 0; j < a.checks.length; j++) {
+      var c = a.checks[j];
+      var pCls = c.status === "PASS" ? "pill-pass" : (c.status === "WARN" ? "pill-warn" : "pill-fail");
+      var pTxt = c.status === "PASS" ? (zh ? "通过" : "PASS") : (c.status === "WARN" ? (zh ? "警示" : "WARN") : (zh ? "不通过" : "FAIL"));
+      rows.push(
+        "<tr>" +
+        "<td><span class='chk-title'>" + escapeHtml(zh ? c.titleZh : c.titleEn) + "</span><span class='chk-pillar'>" + escapeHtml(zh ? c.pillarZh : c.pillarEn) + "</span></td>" +
+        "<td><span class='pill " + pCls + "'>" + pTxt + "</span></td>" +
+        "<td class='mono'>" + (c.delta > 0 ? ("-" + c.delta) : "0") + "</td>" +
+        "<td>" + escapeHtml(zh ? c.evZh : c.evEn) + "</td>" +
+        "</tr>"
+      );
+    }
+    checksTbody.innerHTML = rows.join("");
+
+    patchOutput.textContent = a.patchText;
+    telemetryLeft.textContent = (zh ? "检测维度：4 大工程支柱 · 共 " : "Scope: 4 engineering pillars · ") + a.checks.length + (zh ? " 项确定性核查" : " deterministic checks");
+    telemetryRight.textContent = zh ? "数据隐私：100% 本地浏览器解析（零后端请求）" : "Privacy: 100% local browser execution (0 backend calls)";
+
+    var failedNames = a.checks.filter(function (c) { return c.status === "FAIL"; }).map(function (c) { return c.titleEn; });
+    notesField.value = "[AI-CITATION / ai-check-tool] Score: " + a.totalScore + "/100 (" + a.grade + ") | Failed: " + (failedNames.length ? failedNames.join("; ") : "None");
+    if (a.canonical && (!targetUrl.value.trim() || targetUrl.value.indexOf("https://northstar-gear.example") === 0 || targetUrl.value.indexOf("https://broken-spa-shop.example") === 0)) {
+      targetUrl.value = a.canonical;
+    }
+  }
+
+  function loadFailingSample() {
+    robotsInput.value = [
+      "User-agent: GPTBot",
+      "Disallow: /",
+      "",
+      "User-agent: OAI-SearchBot",
+      "Disallow: /",
+      "",
+      "User-agent: PerplexityBot",
+      "Disallow: /",
+      "",
+      "User-agent: ClaudeBot",
+      "Disallow: /",
+      "",
+      "User-agent: *",
+      "Allow: /"
+    ].join("\n");
+
+    htmlInput.value = [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"utf-8\">",
+      "<title></title>",
+      "<meta name=\"robots\" content=\"index, noai\">",
+      "<script type=\"application/ld+json\">",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"Product\",\"name\":\"Carbon Trail Shoe\"}",
+      "</" + "script>",
+      "</head>",
+      "<body>",
+      "<div id=\"root\"></div>",
+      "<noscript>You need to enable JavaScript to view this store.</noscript>",
+      "</body>",
+      "</html>"
+    ].join("\n");
+
+    mcpInput.value = JSON.stringify({
+      jsonrpc: "2.0",
+      id: 1,
+      result: {
+        content: [
+          { type: "text", text: "[]" }
+        ]
+      }
+    }, null, 2);
+
+    targetUrl.value = "https://broken-spa-shop.example/products/carbon-trail-shoe";
+    syncTabDots();
+    runDeterministicAudit();
+  }
+
+  function loadPassingSample() {
+    robotsInput.value = [
+      "User-agent: GPTBot",
+      "Allow: /",
+      "",
+      "User-agent: OAI-SearchBot",
+      "Allow: /",
+      "",
+      "User-agent: PerplexityBot",
+      "Allow: /",
+      "",
+      "User-agent: ClaudeBot",
+      "Allow: /",
+      "",
+      "User-agent: Google-Extended",
+      "Allow: /",
+      "",
+      "User-agent: *",
+      "Allow: /",
+      "Sitemap: https://northstar-gear.example/sitemap.xml"
+    ].join("\n");
+
+    var sampleLd = {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "name": "Northstar Alpine Gear",
+          "url": "https://northstar-gear.example",
+          "sameAs": [
+            "https://www.linkedin.com/company/northstar-alpine-gear",
+            "https://github.com/northstar-alpine-gear"
+          ]
+        },
+        {
+          "@type": "Product",
+          "name": "Alpine Pack 35L Ultralight",
+          "sku": "NS-AP35-BLK",
+          "gtin13": "0890123456789",
+          "brand": { "@type": "Brand", "name": "Northstar Alpine Gear" },
+          "offers": {
+            "@type": "Offer",
+            "url": "https://northstar-gear.example/products/alpine-pack-35l",
+            "priceCurrency": "USD",
+            "price": "249.00",
+            "availability": "https://schema.org/InStock",
+            "shippingDetails": {
+              "@type": "OfferShippingDetails",
+              "shippingRate": { "@type": "MonetaryAmount", "value": "0.00", "currency": "USD" },
+              "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "US" }
+            },
+            "hasMerchantReturnPolicy": {
+              "@type": "MerchantReturnPolicy",
+              "applicableCountry": "US",
+              "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+              "merchantReturnDays": 30
+            }
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Is the Alpine Pack 35L waterproof and covered by free US returns?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Built with seam-sealed 210D Dyneema composite fabric and backed by free 30-day US returns."
+              }
+            }
+          ]
+        }
+      ]
+    };
+
+    htmlInput.value = [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"utf-8\">",
+      "<title>Alpine Pack 35L Ultralight — Northstar Alpine Gear</title>",
+      "<meta name=\"description\" content=\"Seam-sealed 35L ultralight alpine backpack with free US shipping and 30-day returns.\">",
+      "<link rel=\"canonical\" href=\"https://northstar-gear.example/products/alpine-pack-35l\">",
+      "<script type=\"application/ld+json\">",
+      JSON.stringify(sampleLd, null, 2),
+      "</" + "script>",
+      "</head>",
+      "<body>",
+      "<main>",
+      "<h1>Alpine Pack 35L Ultralight</h1>",
+      "<p>Engineered for fast alpine ascents and multi-day ridgeline traverses, the Alpine Pack 35L weighs 710 grams and ships with full waterproof seam taping, removable twin aluminum stays, and a verified 30-day return guarantee across all US orders.</p>",
+      "<p>Specifications: 35L volume, 210D UHMWPE woven ripstop, SKU NS-AP35-BLK, $249.00 USD in stock. Free 2-day handling and 3-5 day US ground delivery.</p>",
+      "</main>",
+      "</body>",
+      "</html>"
+    ].join("\n");
+
+    mcpInput.value = JSON.stringify({
+      jsonrpc: "2.0",
+      id: 1,
+      result: {
+        content: [
+          {
+            type: "text",
+            text: JSON.stringify({
+              policies: [
+                { type: "shipping", summary: "Free US ground shipping (3-5 business days)" },
+                { type: "return", summary: "30-day free returns by mail" }
+              ]
+            })
+          }
+        ]
+      }
+    }, null, 2);
+
+    targetUrl.value = "https://northstar-gear.example/products/alpine-pack-35l";
+    syncTabDots();
+    runDeterministicAudit();
+  }
+
+  sampleFailBtn.addEventListener("click", loadFailingSample);
+  samplePassBtn.addEventListener("click", loadPassingSample);
+  runAuditBtn.addEventListener("click", runDeterministicAudit);
+
+  clearAllBtn.addEventListener("click", function () {
+    robotsInput.value = "";
+    htmlInput.value = "";
+    mcpInput.value = "";
+    scanError.textContent = "";
+    resultsSection.hidden = true;
+    lastAudit = null;
+    syncTabDots();
+  });
+
+  copyPatchBtn.addEventListener("click", function () {
+    var zh = getLang() === "zh";
+    var text = patchOutput.textContent || "";
+    if (!text) return;
+    function done() {
+      copyPatchBtn.textContent = zh ? "已复制补丁 ✓" : "Patch Copied ✓";
+      setTimeout(function () {
+        copyPatchBtn.innerHTML = "<span data-en>Copy Patch Snippet</span><span data-zh>一键复制补丁代码</span>";
+      }, 1800);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(done);
+    } else {
+      done();
+    }
+  });
+
+  document.querySelectorAll("[data-pick-tier]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      tierSelect.value = btn.getAttribute("data-pick-tier");
+      var sec = document.getElementById("intakeForm");
+      if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: "smooth" });
+      contactEmail.focus();
+    });
+  });
+
+  intakeForm.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var zh = getLang() === "zh";
+    var uVal = targetUrl.value.trim();
+    var cVal = contactEmail.value.trim();
+    if (!uVal || uVal.length < 4) {
+      statusMsg.textContent = zh ? "请填写有效的官网或独立站网址。" : "Please enter your website or storefront URL.";
+      targetUrl.focus();
+      return;
+    }
+    if (!cVal || cVal.length < 3) {
+      statusMsg.textContent = zh ? "请填写工作邮箱或微信号。" : "Please enter a work email or WeChat ID.";
+      contactEmail.focus();
+      return;
+    }
+    if (!authConfirm.checked) {
+      statusMsg.textContent = zh ? "请先勾选确认您拥有该域名授权。" : "Please confirm you are the domain owner or authorized representative.";
+      authConfirm.focus();
+      return;
+    }
+    var submitBtn = intakeForm.querySelector('button[type="submit"]');
+    if (submitBtn) submitBtn.disabled = true;
+    statusMsg.textContent = zh ? "正在提交授权申请至 Past Light 边缘节点..." : "Submitting authorized request to Past Light Edge...";
+    var subject = (zh ? "[AI引用体检转化] " : "[AI-CHECK-TOOL] ") + uVal;
+    var bodyText = "URL: " + uVal + "\nContact: " + cVal + "\nTier: " + tierSelect.value + "\nSource: ai-check-tool\n\n" + notesField.value.trim();
+    var mailHref = "mailto:he2619522@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(bodyText);
+
+    fetch("https://api.pastlight.dev/v1/intake", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        product: "ada-catalog",
+        source: "ai-check-tool",
+        authorized: true,
+        contact_email: cVal,
+        target_url: uVal,
+        lang: zh ? "zh" : "en",
+        tier: tierSelect.value,
+        notes: notesField.value.trim() || "[AI-CITATION / ai-check-tool]"
+      })
+    })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        if (res.ok && res.d && res.d.ok) {
+          statusMsg.textContent = zh
+            ? "已入队（单号 #" + res.d.id.slice(0, 8) + "）。24 小时内将联系 " + cVal + " 交付实网诊断或启动 48h 冲刺。"
+            : "Queued (#" + res.d.id.slice(0, 8) + "). We will reach out to " + cVal + " within 24h for your live teardown or 48h sprint.";
+        } else {
+          statusMsg.textContent = zh ? "在线通道暂忙，正在切换邮件发送。" : "Direct intake busy — opening email fallback.";
+          window.location.href = mailHref;
+        }
+      })
+      .catch(function () {
+        statusMsg.textContent = zh ? "网络波动，正在唤起邮件客户端发送至 he2619522@gmail.com。" : "Network fallback — opening email client for he2619522@gmail.com.";
+        window.location.href = mailHref;
+      })
+      .finally(function () {
+        if (submitBtn) submitBtn.disabled = false;
+      });
+  });
+
+  syncTabDots();
+  syncLangUI();
+})();
+</script>
+</body>
+</html>
